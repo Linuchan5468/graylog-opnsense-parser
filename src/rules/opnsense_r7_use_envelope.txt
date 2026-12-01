@@ -1,0 +1,8 @@
+rule "opnsense_r7_use_envelope"
+when
+  has_field("_opn_env_body")
+then
+  set_field("_opn_body", to_string($message._opn_env_body));
+  set_field("devname", to_string($message._opn_env_devname));
+  set_field("_opn_program", to_string($message._opn_env_program));
+end

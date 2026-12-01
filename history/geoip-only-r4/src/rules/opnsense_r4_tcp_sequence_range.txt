@@ -1,0 +1,7 @@
+rule "opnsense_r4_tcp_sequence_range"
+when
+  ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^([0-9]+):([0-9]+)$", to_string($message._opn_x_tcpseq))).matches == true))
+then
+  let r = regex(pattern: "^([0-9]+):([0-9]+)$", value: to_string($message._opn_x_tcpseq), group_names: ["tcpseq", "tcpseqend"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

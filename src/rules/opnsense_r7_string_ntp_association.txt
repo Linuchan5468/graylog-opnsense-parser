@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_ntp_association"
+when
+  (has_field("_opn_x_ntp_association") AND (to_string($message._opn_x_ntp_association) != "") AND (to_string($message._opn_x_ntp_association) != "-"))
+then
+  set_field("ntp_association", to_string($message._opn_x_ntp_association));
+end

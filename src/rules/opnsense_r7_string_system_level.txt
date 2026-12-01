@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_system_level"
+when
+  (has_field("_opn_x_system_level") AND (to_string($message._opn_x_system_level) != "") AND (to_string($message._opn_x_system_level) != "-"))
+then
+  set_field("system_level", to_string($message._opn_x_system_level));
+end

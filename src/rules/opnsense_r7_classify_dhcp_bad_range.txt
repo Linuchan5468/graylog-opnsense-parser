@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_dhcp_bad_range"
+when
+  ((to_string($message._opn_program) == "dhcpd") AND ((regex("^bad range, address (\\S+) not in subnet (\\S+) netmask (\\S+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "dhcp_bad_range");
+  set_field("opnsense_format", "dhcp_bad_range");
+  set_field("app", "dhcpd");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "dhcp_configuration_error");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "dhcp_configuration_error");
+end

@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_package_name"
+when
+  (has_field("_opn_x_package_name") AND (to_string($message._opn_x_package_name) != "") AND (to_string($message._opn_x_package_name) != "-"))
+then
+  set_field("package_name", to_string($message._opn_x_package_name));
+end

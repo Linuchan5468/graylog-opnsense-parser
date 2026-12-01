@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_dhcp_netmask"
+when
+  (has_field("_opn_x_dhcp_netmask") AND (to_string($message._opn_x_dhcp_netmask) != "") AND (to_string($message._opn_x_dhcp_netmask) != "-"))
+then
+  set_field("dhcp_netmask", to_string($message._opn_x_dhcp_netmask));
+end

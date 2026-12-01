@@ -1,0 +1,716 @@
+[
+  {
+    "group": "common",
+    "field": "vendor",
+    "mapping": "keyword",
+    "source": "constant OPNsense",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "app",
+    "mapping": "keyword",
+    "source": "filterlog/nginx/suricata/audit",
+    "note": "제품 프로그램"
+  },
+  {
+    "group": "common",
+    "field": "devname",
+    "mapping": "keyword",
+    "source": "syslog hostname or nginx prefix",
+    "note": "export에 장비 식별 없는 경우 추정 금지"
+  },
+  {
+    "group": "common",
+    "field": "logtype",
+    "mapping": "keyword",
+    "source": "parser classification",
+    "note": "firewall/web_access/web_error/ips/admin_audit/user_auth/system"
+  },
+  {
+    "group": "common",
+    "field": "eventfamily",
+    "mapping": "keyword",
+    "source": "network/web/security/audit/authentication/system",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "eventaction",
+    "mapping": "keyword",
+    "source": "login/authentication/config_change/session_timeout/access_denied/alert",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "eventtime",
+    "mapping": "date",
+    "source": "embedded timestamp else exported timestamp",
+    "note": "수집 시각과 구분; 원본 시간 문자열 보존"
+  },
+  {
+    "group": "common",
+    "field": "srcip",
+    "mapping": "ip",
+    "source": "source IP",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "dstip",
+    "mapping": "ip",
+    "source": "destination IP",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "srcport",
+    "mapping": "long",
+    "source": "source port",
+    "note": "실제 없으면 미생성"
+  },
+  {
+    "group": "common",
+    "field": "dstport",
+    "mapping": "long",
+    "source": "destination port",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "proto",
+    "mapping": "long",
+    "source": "IP protocol number",
+    "note": "숫자 프로토콜"
+  },
+  {
+    "group": "common",
+    "field": "ipproto",
+    "mapping": "keyword",
+    "source": "tcp/udp/icmp/icmp6/...",
+    "note": "Suricata proto 문자열은 여기에"
+  },
+  {
+    "group": "common",
+    "field": "action",
+    "mapping": "keyword",
+    "source": "pass/block/nat/allowed/blocked/...",
+    "note": "원본 행위 값 보존"
+  },
+  {
+    "group": "common",
+    "field": "opnsense_parse_status",
+    "mapping": "keyword",
+    "source": "parsed/partial/failed/unsupported",
+    "note": "형식 인식과 필수 필드 검증 결과"
+  },
+  {
+    "group": "common",
+    "field": "opnsense_parser_version",
+    "mapping": "keyword",
+    "source": "parser version",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "opnsense_format",
+    "mapping": "keyword",
+    "source": "filter_csv/nginx_access/nginx_error/eve_json/fast_alert/audit_text",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "opnsense_time_source",
+    "mapping": "keyword",
+    "source": "embedded/export/syslog",
+    "note": ""
+  },
+  {
+    "group": "common",
+    "field": "message",
+    "mapping": "text",
+    "source": "original message",
+    "note": "원문 보존; 무차별 필드 제거 없음"
+  },
+  {
+    "group": "firewall",
+    "field": "policyid",
+    "mapping": "keyword",
+    "source": "filter[0] rule number",
+    "note": "기존 AXGATE는 rule_id를 숫자 변환하지 않음; OPNsense rule index도 문자열 식별자로 통일. 기존 서버 매핑 확인"
+  },
+  {
+    "group": "firewall",
+    "field": "policyuuid",
+    "mapping": "keyword",
+    "source": "filter[3] label",
+    "note": "0도 보존; UUID 아닌 label 가능"
+  },
+  {
+    "group": "firewall",
+    "field": "subruleid",
+    "mapping": "keyword",
+    "source": "filter[1]",
+    "note": "빈 값 유지 여부 정책"
+  },
+  {
+    "group": "firewall",
+    "field": "anchor",
+    "mapping": "keyword",
+    "source": "filter[2]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "interface",
+    "mapping": "keyword",
+    "source": "filter[4]",
+    "note": "실제 기록 인터페이스"
+  },
+  {
+    "group": "firewall",
+    "field": "reason",
+    "mapping": "keyword",
+    "source": "filter[5]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "direction",
+    "mapping": "keyword",
+    "source": "filter[7] in/out",
+    "note": "장비 기준"
+  },
+  {
+    "group": "firewall",
+    "field": "ipversion",
+    "mapping": "long",
+    "source": "filter[8]",
+    "note": "4 또는 6"
+  },
+  {
+    "group": "firewall",
+    "field": "packetlength",
+    "mapping": "long",
+    "source": "IPv4[17]/IPv6[14]",
+    "note": "패킷 길이; 세션 totalbyte로 대체 금지"
+  },
+  {
+    "group": "firewall",
+    "field": "datalength",
+    "mapping": "long",
+    "source": "TCP/UDP suffix[2] or datalength=N suffix",
+    "note": "세션 바이트와 구분; 음수 값은 비정상 패킷 표시 및 원문 보존"
+  },
+  {
+    "group": "firewall",
+    "field": "ttl",
+    "mapping": "long",
+    "source": "IPv4[11]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "hoplimit",
+    "mapping": "long",
+    "source": "IPv6[11]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "ipflags",
+    "mapping": "keyword",
+    "source": "IPv4[14]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "tcpflags",
+    "mapping": "keyword",
+    "source": "TCP suffix[3]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "tcpseq",
+    "mapping": "long",
+    "source": "TCP suffix[4]",
+    "note": "빈 문자열은 변환 금지"
+  },
+  {
+    "group": "firewall",
+    "field": "tcpack",
+    "mapping": "long",
+    "source": "TCP suffix[5]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "tcpwindow",
+    "mapping": "long",
+    "source": "TCP suffix[6]",
+    "note": "0 보존"
+  },
+  {
+    "group": "firewall",
+    "field": "tcpurg",
+    "mapping": "long",
+    "source": "TCP suffix[7]",
+    "note": ""
+  },
+  {
+    "group": "firewall",
+    "field": "tcpoptions",
+    "mapping": "keyword",
+    "source": "TCP suffix[8:] joined without loss",
+    "note": "옵션/오류 설명 내부 comma 때문에 열 수 변형 가능"
+  },
+  {
+    "group": "firewall",
+    "field": "icmp_detail",
+    "mapping": "keyword",
+    "source": "remaining suffix",
+    "note": "ICMP는 여러 변형; raw suffix 항상 보존"
+  },
+  {
+    "group": "firewall",
+    "field": "filter_tail",
+    "mapping": "keyword",
+    "source": "remaining CSV after IP addresses",
+    "note": "알 수 없는 프로토콜·부분 패킷 보존"
+  },
+  {
+    "group": "nginx",
+    "field": "clientip",
+    "mapping": "ip",
+    "source": "nginx access remote address / error client",
+    "note": "access에서는 srcip과 동일 의미"
+  },
+  {
+    "group": "nginx",
+    "field": "httpmethod",
+    "mapping": "keyword",
+    "source": "request method",
+    "note": ""
+  },
+  {
+    "group": "nginx",
+    "field": "httprequest",
+    "mapping": "keyword",
+    "source": "complete request string",
+    "note": "비정상 요청도 보존"
+  },
+  {
+    "group": "nginx",
+    "field": "url",
+    "mapping": "keyword",
+    "source": "request target",
+    "note": "원문 URL; query 포함"
+  },
+  {
+    "group": "nginx",
+    "field": "urlpath",
+    "mapping": "keyword",
+    "source": "request target before ?",
+    "note": "추가 가공 필드"
+  },
+  {
+    "group": "nginx",
+    "field": "httpversion",
+    "mapping": "keyword",
+    "source": "request HTTP version",
+    "note": "불완전 request면 생략"
+  },
+  {
+    "group": "nginx",
+    "field": "httpstatus",
+    "mapping": "long",
+    "source": "access status",
+    "note": "200/404/499/... 그대로; WAF 판정으로 확대 금지"
+  },
+  {
+    "group": "nginx",
+    "field": "httpresponsebyte",
+    "mapping": "long",
+    "source": "access bytes",
+    "note": "응답 body 바이트; 네트워크 rcvdbyte와 구분"
+  },
+  {
+    "group": "nginx",
+    "field": "httpreferer",
+    "mapping": "keyword",
+    "source": "access referer",
+    "note": "-는 결측"
+  },
+  {
+    "group": "nginx",
+    "field": "httpuseragent",
+    "mapping": "keyword",
+    "source": "access user agent",
+    "note": "이스케이프 지원"
+  },
+  {
+    "group": "nginx",
+    "field": "nginx_extra",
+    "mapping": "keyword",
+    "source": "trailing quoted field",
+    "note": "nginx log_format 확인 전 X-Forwarded-For 단정 금지"
+  },
+  {
+    "group": "nginx",
+    "field": "nginxlevel",
+    "mapping": "keyword",
+    "source": "error [warn/error/...]",
+    "note": "IPS severity와 분리"
+  },
+  {
+    "group": "nginx",
+    "field": "nginxpid",
+    "mapping": "long",
+    "source": "pid#thread",
+    "note": ""
+  },
+  {
+    "group": "nginx",
+    "field": "nginxthread",
+    "mapping": "long",
+    "source": "pid#thread",
+    "note": ""
+  },
+  {
+    "group": "nginx",
+    "field": "nginxconnectionid",
+    "mapping": "keyword",
+    "source": "*connection",
+    "note": ""
+  },
+  {
+    "group": "nginx",
+    "field": "nginxserver",
+    "mapping": "keyword",
+    "source": "error server",
+    "note": ""
+  },
+  {
+    "group": "nginx",
+    "field": "httphost",
+    "mapping": "keyword",
+    "source": "error host",
+    "note": "access에는 없는 경우 추정 금지"
+  },
+  {
+    "group": "nginx",
+    "field": "upstream",
+    "mapping": "keyword",
+    "source": "error upstream",
+    "note": "URL 원문"
+  },
+  {
+    "group": "nginx",
+    "field": "nginx_error_detail",
+    "mapping": "text",
+    "source": "error description",
+    "note": "모든 후행 key-value가 반드시 존재하지 않음"
+  },
+  {
+    "group": "suricata",
+    "field": "flowid",
+    "mapping": "keyword",
+    "source": "EVE flow_id",
+    "note": "정확한 상관분석 ID; 실수 변환 금지"
+  },
+  {
+    "group": "suricata",
+    "field": "communityid",
+    "mapping": "keyword",
+    "source": "community_id",
+    "note": "장비 간 상관분석"
+  },
+  {
+    "group": "suricata",
+    "field": "signatureid",
+    "mapping": "long",
+    "source": "alert.signature_id / fast sid",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "signaturegid",
+    "mapping": "long",
+    "source": "alert.gid / fast gid",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "signaturerev",
+    "mapping": "long",
+    "source": "alert.rev / fast revision",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "signature",
+    "mapping": "keyword",
+    "source": "alert.signature / fast message",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "category",
+    "mapping": "keyword",
+    "source": "alert.category / Classification",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "ipsseverity",
+    "mapping": "long",
+    "source": "alert.severity / Priority",
+    "note": "syslog severity와 별도"
+  },
+  {
+    "group": "suricata",
+    "field": "app_proto",
+    "mapping": "keyword",
+    "source": "EVE app_proto",
+    "note": "http/tls/..."
+  },
+  {
+    "group": "suricata",
+    "field": "ipsdirection",
+    "mapping": "keyword",
+    "source": "EVE direction",
+    "note": "to_server/to_client; firewall in/out과 별도"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_start",
+    "mapping": "date",
+    "source": "flow.start",
+    "note": "starttime으로도 매핑 가능; flow 기준"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_end",
+    "mapping": "date",
+    "source": "flow.end",
+    "note": "없는 endtime 생성 금지"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_srcip",
+    "mapping": "ip",
+    "source": "flow.src_ip",
+    "note": "상위 src_ip와 방향 다를 수 있어 무조건 중복 삭제 금지"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_dstip",
+    "mapping": "ip",
+    "source": "flow.dest_ip",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "flow_srcport",
+    "mapping": "long",
+    "source": "flow.src_port",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "flow_dstport",
+    "mapping": "long",
+    "source": "flow.dest_port",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "flow_bytes_toserver",
+    "mapping": "long",
+    "source": "flow.bytes_toserver",
+    "note": "패킷 src/dst와 송수신 정의 다를 수 있음"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_bytes_toclient",
+    "mapping": "long",
+    "source": "flow.bytes_toclient",
+    "note": "누적 counter; alert별 합산 금지"
+  },
+  {
+    "group": "suricata",
+    "field": "flow_pkts_toserver",
+    "mapping": "long",
+    "source": "flow.pkts_toserver",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "flow_pkts_toclient",
+    "mapping": "long",
+    "source": "flow.pkts_toclient",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "suricata_event_type",
+    "mapping": "keyword",
+    "source": "EVE event_type",
+    "note": "현재 파일 분포 확인"
+  },
+  {
+    "group": "suricata",
+    "field": "suricata_extra_json",
+    "mapping": "keyword",
+    "source": "unmapped JSON subtree serialization",
+    "note": "배열과 중첩 객체 보존; 무제한 동적 flatten 금지"
+  },
+  {
+    "group": "audit",
+    "field": "adminuser",
+    "mapping": "keyword",
+    "source": "audit user",
+    "note": "system/root 표기 정규화하되 raw actor 보존"
+  },
+  {
+    "group": "audit",
+    "field": "clientip",
+    "mapping": "ip",
+    "source": "explicit user@IP or login from IP",
+    "note": "인증 로그에 없는 IP는 추정 금지"
+  },
+  {
+    "group": "audit",
+    "field": "authresult",
+    "mapping": "keyword",
+    "source": "success/failure",
+    "note": "로그인과 backend authentication 구별"
+  },
+  {
+    "group": "audit",
+    "field": "authservice",
+    "mapping": "keyword",
+    "source": "WebGui/sshd/sudo",
+    "note": "sudo 성공은 로그인으로 집계 금지"
+  },
+  {
+    "group": "audit",
+    "field": "configbackup",
+    "mapping": "keyword",
+    "source": "changed configuration to path",
+    "note": ""
+  },
+  {
+    "group": "audit",
+    "field": "configactor",
+    "mapping": "keyword",
+    "source": "in script/API path",
+    "note": ""
+  },
+  {
+    "group": "audit",
+    "field": "audit_detail",
+    "mapping": "text",
+    "source": "remaining message",
+    "note": ""
+  },
+  {
+    "group": "audit",
+    "field": "audit_actor_raw",
+    "mapping": "keyword",
+    "source": "original user expression",
+    "note": "(system), (root)@IP 등의 표기 유지"
+  },
+  {
+    "group": "audit",
+    "field": "url",
+    "mapping": "keyword",
+    "source": "access denied/session called URI",
+    "note": ""
+  },
+  {
+    "group": "audit",
+    "field": "authbackend",
+    "mapping": "keyword",
+    "source": "OPNsense Auth provider strings",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "icmptype",
+    "mapping": "long",
+    "source": "icmp_type",
+    "note": "포트 없는 ICMP 지원"
+  },
+  {
+    "group": "suricata",
+    "field": "icmpcode",
+    "mapping": "long",
+    "source": "icmp_code",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "txid",
+    "mapping": "keyword",
+    "source": "tx_id",
+    "note": "flow와 함께 상관분석"
+  },
+  {
+    "group": "suricata",
+    "field": "tls_sni",
+    "mapping": "keyword",
+    "source": "tls.sni",
+    "note": "실제 존재할 때"
+  },
+  {
+    "group": "suricata",
+    "field": "tls_subject",
+    "mapping": "keyword",
+    "source": "tls.subject",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "tls_issuer",
+    "mapping": "keyword",
+    "source": "tls.issuerdn",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "tls_version",
+    "mapping": "keyword",
+    "source": "tls.version",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "tls_fingerprint",
+    "mapping": "keyword",
+    "source": "tls.fingerprint",
+    "note": ""
+  },
+  {
+    "group": "suricata",
+    "field": "eventtime_raw",
+    "mapping": "keyword",
+    "source": "EVE timestamp",
+    "note": "microsecond 원문 보존"
+  },
+  {
+    "group": "audit",
+    "field": "audit_subtype",
+    "mapping": "keyword",
+    "source": "matched audit pattern",
+    "note": "중복 인증 표현 식별"
+  },
+  {
+    "group": "suricata",
+    "field": "suricata_action_raw",
+    "mapping": "keyword",
+    "source": "fast prefix / alert.action",
+    "note": "접두어 없는 fast alert action 추정 금지"
+  }
+]

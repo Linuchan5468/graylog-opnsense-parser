@@ -1,0 +1,9 @@
+rule "opnsense_r7_lighttpd_context"
+when
+  ((to_string($message._opn_kind) == "lighttpd_context") AND ((regex("^\\((.+)\\.([0-9]+)\\) (.+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^\\((.+)\\.([0-9]+)\\) (.+)$", value: to_string($message._opn_body), group_names: ["system_source_file", "system_source_line", "system_detail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

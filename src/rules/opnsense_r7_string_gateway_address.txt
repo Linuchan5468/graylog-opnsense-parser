@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_gateway_address"
+when
+  (has_field("_opn_x_gateway_address") AND (to_string($message._opn_x_gateway_address) != "") AND (to_string($message._opn_x_gateway_address) != "-"))
+then
+  set_field("gateway_address", to_string($message._opn_x_gateway_address));
+end

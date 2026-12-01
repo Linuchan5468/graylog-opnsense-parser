@@ -1,0 +1,9 @@
+rule "opnsense_r7_unbound_message"
+when
+  ((to_string($message._opn_kind) == "unbound_message") AND ((regex("^\\[([0-9]+):([0-9]+)\\] ([a-z]+):\\s*(.+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^\\[([0-9]+):([0-9]+)\\] ([a-z]+):\\s*(.+)$", value: to_string($message._opn_body), group_names: ["daemon_pid", "daemon_thread", "system_level", "system_detail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

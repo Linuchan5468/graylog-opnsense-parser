@@ -1,0 +1,14 @@
+rule "opnsense_r4_audit_session_missing"
+when
+  ((to_string($message._opn_kind) == "audit_text") AND ((regex("^no active session, user not found \\(called \"([^\"]*)\" @ ([^)]+)\\)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^no active session, user not found \\(called \"([^\"]*)\" @ ([^)]+)\\)$", value: to_string($message._opn_body), group_names: ["url", "clientip"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("audit_subtype", "session_missing");
+  set_field("logtype", "admin_audit");
+  set_field("eventaction", "session_missing");
+  set_field("audit_detail", to_string($message._opn_body));
+  set_field("authservice", "WebGui");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

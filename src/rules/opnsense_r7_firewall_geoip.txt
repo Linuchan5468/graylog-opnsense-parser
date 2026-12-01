@@ -1,0 +1,9 @@
+rule "opnsense_r7_firewall_geoip"
+when
+  ((to_string($message._opn_kind) == "firewall_geoip") AND ((regex("^geoip updated \\(files: ([0-9]+) lines: ([0-9]+)\\)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^geoip updated \\(files: ([0-9]+) lines: ([0-9]+)\\)$", value: to_string($message._opn_body), group_names: ["geoip_files", "geoip_lines"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

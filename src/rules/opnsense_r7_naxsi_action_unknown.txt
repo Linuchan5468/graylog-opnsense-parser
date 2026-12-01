@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_action_unknown"
+when
+  (has_field("_opn_nx_kind") AND (to_string($message._opn_nx_kind) == "FMT") AND (NOT ((to_string($message.naxsi_config) == "block") OR (to_string($message.naxsi_config) == "drop") OR (to_string($message.naxsi_config) == "learning") OR (to_string($message.naxsi_config) == "learning-drop") OR (to_string($message.naxsi_config) == "ignore"))))
+then
+  set_field("eventaction", "waf_action_unknown");
+  set_field("naxsi_decision", "unknown");
+end

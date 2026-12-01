@@ -1,0 +1,11 @@
+rule "opnsense_r7_classify_eve_json"
+when
+  ((regex("^\\s*\\{.*\"event_type\"\\s*:", to_string($message._opn_body))).matches == true)
+then
+  set_field("_opn_kind", "eve_json");
+  set_field("opnsense_format", "eve_json");
+  set_field("app", "suricata");
+  set_field("logtype", "suricata_event");
+  set_field("eventfamily", "security");
+  set_field("opnsense_parse_status", "failed");
+end

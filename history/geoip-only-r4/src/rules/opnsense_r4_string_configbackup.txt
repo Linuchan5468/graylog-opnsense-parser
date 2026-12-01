@@ -1,0 +1,6 @@
+rule "opnsense_r4_string_configbackup"
+when
+  (has_field("_opn_x_configbackup") AND (to_string($message._opn_x_configbackup) != "") AND (to_string($message._opn_x_configbackup) != "-"))
+then
+  set_field("configbackup", to_string($message._opn_x_configbackup));
+end

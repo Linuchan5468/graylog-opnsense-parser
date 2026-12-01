@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_firewall_geoip"
+when
+  ((to_string($message._opn_program) == "firewall") AND ((regex("^geoip updated \\(files: ([0-9]+) lines: ([0-9]+)\\)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "firewall_geoip");
+  set_field("opnsense_format", "firewall_geoip");
+  set_field("app", "firewall");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "geoip_update");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "geoip_update");
+end

@@ -1,0 +1,6 @@
+rule "opnsense_r4_string_tls_ja3"
+when
+  (has_field("_opn_x_tls_ja3") AND (to_string($message._opn_x_tls_ja3) != "") AND (to_string($message._opn_x_tls_ja3) != "-"))
+then
+  set_field("tls_ja3", to_string($message._opn_x_tls_ja3));
+end

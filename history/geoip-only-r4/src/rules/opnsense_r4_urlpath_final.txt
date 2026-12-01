@@ -1,0 +1,6 @@
+rule "opnsense_r4_urlpath_final"
+when
+  has_field("_opn_url_urlpath")
+then
+  set_field("urlpath", to_string($message._opn_url_urlpath));
+end

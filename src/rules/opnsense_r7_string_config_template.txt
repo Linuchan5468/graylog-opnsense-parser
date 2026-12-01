@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_config_template"
+when
+  (has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-"))
+then
+  set_field("config_template", to_string($message._opn_x_config_template));
+end

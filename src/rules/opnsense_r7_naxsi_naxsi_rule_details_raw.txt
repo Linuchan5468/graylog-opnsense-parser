@@ -1,0 +1,6 @@
+rule "opnsense_r7_naxsi_naxsi_rule_details_raw"
+when
+  (has_field("_opn_nx_kind") AND (to_string($message._opn_nx_kind) == "FMT"))
+then
+  set_field("naxsi_rule_details_raw", regex_replace(pattern: "^&|&$", value: regex_replace(pattern: "(?:^|&)(?!(?:(?:id|zone|var_name)[0-9]+)=)[^&]*", value: to_string($message._opn_nx_blob), replacement: "", replace_all: true), replacement: "", replace_all: true));
+end

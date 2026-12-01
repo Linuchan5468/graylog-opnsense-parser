@@ -1,0 +1,9 @@
+{
+  "solution": "opnsense",
+  "revision": 7,
+  "parser_version": "1.6",
+  "release": "releases/opnsense-content-pack-r7.json",
+  "rules": 445,
+  "package_updated_at": "2026-12-01",
+  "source_scope": "local project artifacts; not running Graylog configuration"
+}

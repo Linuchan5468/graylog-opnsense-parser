@@ -1,0 +1,6 @@
+rule "opnsense_r7_success_pkg_remove"
+when
+  ((to_string($message._opn_kind) == "pkg_remove") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND (((has_field("_opn_x_package_name") AND (to_string($message._opn_x_package_name) != "") AND (to_string($message._opn_x_package_name) != "-")) AND has_field("package_name"))))
+then
+  set_field("opnsense_parse_status", "parsed");
+end

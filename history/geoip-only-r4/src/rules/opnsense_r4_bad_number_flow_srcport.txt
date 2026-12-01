@@ -1,0 +1,6 @@
+rule "opnsense_r4_bad_number_flow_srcport"
+when
+  ((has_field("_opn_x_flow_srcport") AND (to_string($message._opn_x_flow_srcport) != "") AND (to_string($message._opn_x_flow_srcport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_srcport))).matches == true) AND (to_long(to_string($message._opn_x_flow_srcport)) <= 65535))))
+then
+  set_field("_opn_validation_failed", true);
+end

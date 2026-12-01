@@ -1,0 +1,9 @@
+rule "opnsense_r7_configd_request"
+when
+  ((to_string($message._opn_kind) == "configd_request") AND ((regex("^\\[([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\\] (.+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^\\[([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\\] (.+)$", value: to_string($message._opn_body), group_names: ["request_id", "system_detail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

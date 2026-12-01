@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_kernel_carp"
+when
+  ((to_string($message._opn_program) == "kernel") AND ((regex("^(?:<[0-9]+>)?(?:\\[([0-9]+)\\] )?carp: (.+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "kernel_carp");
+  set_field("opnsense_format", "kernel_carp");
+  set_field("app", "kernel");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "carp_state");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "carp_state");
+end

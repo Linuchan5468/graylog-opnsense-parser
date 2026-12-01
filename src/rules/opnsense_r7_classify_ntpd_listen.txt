@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_ntpd_listen"
+when
+  ((to_string($message._opn_program) == "ntpd") AND ((regex("^Listen normally on ([0-9]+) (\\S+) (.+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "ntpd_listen");
+  set_field("opnsense_format", "ntpd_listen");
+  set_field("app", "ntpd");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "ntp_listen");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "ntp_listen");
+end

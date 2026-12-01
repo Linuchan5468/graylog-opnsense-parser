@@ -1,0 +1,637 @@
+{
+  "mappings": {
+    "properties": {
+      "action": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "adminuser": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "anchor": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "app": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "app_proto": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "audit_actor_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "audit_detail": {
+        "type": "text"
+      },
+      "audit_subtype": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "authbackend": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "authresult": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "authservice": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "category": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "communityid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "config_action": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "config_arguments": {
+        "type": "text"
+      },
+      "config_file": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "config_template": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "configactor": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "configbackup": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "daemon_pid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "daemon_thread": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "datalength": {
+        "type": "long"
+      },
+      "devname": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "dhcp_netmask": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "dhcp_range_address": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "dhcp_subnet": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "direction": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "dstip": {
+        "type": "ip"
+      },
+      "dstport": {
+        "type": "long"
+      },
+      "ecn": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "eventaction": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "eventfamily": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "eventsubtype": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "eventtime": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "eventtime_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "firewall_alias": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "flow_bytes_toclient": {
+        "type": "long"
+      },
+      "flow_bytes_toserver": {
+        "type": "long"
+      },
+      "flow_dstip": {
+        "type": "ip"
+      },
+      "flow_dstport": {
+        "type": "long"
+      },
+      "flow_end": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "flow_pkts_toclient": {
+        "type": "long"
+      },
+      "flow_pkts_toserver": {
+        "type": "long"
+      },
+      "flow_srcip": {
+        "type": "ip"
+      },
+      "flow_srcport": {
+        "type": "long"
+      },
+      "flow_start": {
+        "type": "date",
+        "format": "strict_date_optional_time||epoch_millis"
+      },
+      "flowid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "gateway_address": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "gateway_loss_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "gateway_name": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "gateway_rtt_deviation_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "gateway_rtt_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "geoip_files": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "geoip_lines": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "hoplimit": {
+        "type": "long"
+      },
+      "httpforwardedfor": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httphost": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpident": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpmethod": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpreferer": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httprequest": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpresponsebyte": {
+        "type": "long"
+      },
+      "httpserverport": {
+        "type": "long"
+      },
+      "httpstatus": {
+        "type": "long"
+      },
+      "httpuser": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpuseragent": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "httpversion": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "icmp_detail": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "icmpcode": {
+        "type": "long"
+      },
+      "icmptype": {
+        "type": "long"
+      },
+      "interface": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipclass": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipflags": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipflow": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipid": {
+        "type": "long"
+      },
+      "ipoffset": {
+        "type": "long"
+      },
+      "ipproto": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipsdirection": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ipsseverity": {
+        "type": "long"
+      },
+      "ipversion": {
+        "type": "long"
+      },
+      "kernel_uptime": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "logtype": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "new_status": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginx_cache_status": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginx_error_detail": {
+        "type": "text"
+      },
+      "nginx_request_time_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginx_upstream_length_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginx_upstream_status_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginx_upstream_time_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginxconnectionid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginxlevel": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginxpid": {
+        "type": "long"
+      },
+      "nginxserver": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "nginxthread": {
+        "type": "long"
+      },
+      "ntp_association": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ntp_endpoint": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "old_status": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "opnsense_format": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "opnsense_parse_error": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "opnsense_parse_status": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "opnsense_parser_version": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "opnsense_time_source": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "package_name": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "package_version": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "package_version_old": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "packetlength": {
+        "type": "long"
+      },
+      "policyid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "policyuuid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "proto": {
+        "type": "long"
+      },
+      "reason": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "request_id": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "result": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "service_state": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "signature": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "signaturegid": {
+        "type": "long"
+      },
+      "signatureid": {
+        "type": "long"
+      },
+      "signaturerev": {
+        "type": "long"
+      },
+      "srcip": {
+        "type": "ip"
+      },
+      "srcport": {
+        "type": "long"
+      },
+      "subruleid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "suricata_action_raw": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "suricata_detail": {
+        "type": "text"
+      },
+      "suricata_event_type": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "suricata_http_length": {
+        "type": "long"
+      },
+      "suricata_level": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "suricata_pid": {
+        "type": "long"
+      },
+      "system_detail": {
+        "type": "text"
+      },
+      "system_error_code": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "system_level": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "system_source_file": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "system_source_line": {
+        "type": "long"
+      },
+      "tcpack": {
+        "type": "long"
+      },
+      "tcpflags": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tcpoptions": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tcpseq": {
+        "type": "long"
+      },
+      "tcpseqend": {
+        "type": "long"
+      },
+      "tcpurg": {
+        "type": "long"
+      },
+      "tcpwindow": {
+        "type": "long"
+      },
+      "tls_fingerprint": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_issuer": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_ja3": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_ja3s": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_sni": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_subject": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tls_version": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "tos": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "ttl": {
+        "type": "long"
+      },
+      "txid": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "upstream": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "url": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "urlpath": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "vendor": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "vpn_instance": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "audit_uri": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "configdetail": {
+        "type": "text"
+      },
+      "naxsi_log_kind": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_parse_status": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_parse_error": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_server": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_request_id": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_uri": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_config": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_zone": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_variable": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_rule_ids": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_decision": {
+        "type": "keyword",
+        "ignore_above": 8191
+      },
+      "naxsi_cookie_match": {
+        "type": "boolean"
+      },
+      "naxsi_srcip": {
+        "type": "ip"
+      },
+      "naxsi_rule_details_raw": {
+        "type": "text"
+      },
+      "naxsi_score_details_raw": {
+        "type": "text"
+      }
+    }
+  }
+}

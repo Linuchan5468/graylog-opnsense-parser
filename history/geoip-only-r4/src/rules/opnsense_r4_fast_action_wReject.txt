@@ -1,0 +1,6 @@
+rule "opnsense_r4_fast_action_wReject"
+when
+  ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "wReject"))
+then
+  set_field("action", "would_block");
+end

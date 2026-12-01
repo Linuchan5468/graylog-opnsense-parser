@@ -1,0 +1,9 @@
+{
+  "solution": "opnsense",
+  "revision": 7,
+  "rules": 445,
+  "pipelines": 1,
+  "structural_checks": "passed",
+  "sha256": "1b5d9340c8f414bda6488a4975d37cb26ed12cf0788645eeb78efc172e4f1fba",
+  "server_runtime_tested": false
+}

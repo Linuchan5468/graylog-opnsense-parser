@@ -1,0 +1,12 @@
+rule "opnsense_r7_classify_nginx_access"
+when
+  ((regex("^\\S+ \\S+ \\S+ \\[[0-9]{2}/[A-Za-z]{3}/[0-9]{4}:", to_string($message._opn_body))).matches == true)
+then
+  set_field("_opn_kind", "nginx_access");
+  set_field("opnsense_format", "nginx_access");
+  set_field("app", "nginx");
+  set_field("logtype", "web_access");
+  set_field("eventfamily", "web");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "http_request");
+end

@@ -1,0 +1,11 @@
+rule "opnsense_r4_nginx_access"
+when
+  ((to_string($message._opn_kind) == "nginx_access") AND ((regex("^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] \"((?:\\\\.|[^\"\\\\])*+)\" ([0-9]{3}) ([0-9]+|-) \"((?:\\\\.|[^\"\\\\])*+)\" \"((?:\\\\.|[^\"\\\\])*+)\"(?: \"((?:\\\\.|[^\"\\\\])*+)\")?(?: \"(?:\\\\.|[^\"\\\\])*+\" sn=\"(?:\\\\.|[^\"\\\\])*+\" rt=[^ ]+ ua=\"(?:\\\\.|[^\"\\\\])*+\" us=\"(?:\\\\.|[^\"\\\\])*+\" ut=\"(?:\\\\.|[^\"\\\\])*+\" ul=\"(?:\\\\.|[^\"\\\\])*+\" cs=[^ ]+)?$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] \"((?:\\\\.|[^\"\\\\])*+)\" ([0-9]{3}) ([0-9]+|-) \"((?:\\\\.|[^\"\\\\])*+)\" \"((?:\\\\.|[^\"\\\\])*+)\"(?: \"((?:\\\\.|[^\"\\\\])*+)\")?(?: \"(?:\\\\.|[^\"\\\\])*+\" sn=\"(?:\\\\.|[^\"\\\\])*+\" rt=[^ ]+ ua=\"(?:\\\\.|[^\"\\\\])*+\" us=\"(?:\\\\.|[^\"\\\\])*+\" ut=\"(?:\\\\.|[^\"\\\\])*+\" ul=\"(?:\\\\.|[^\"\\\\])*+\" cs=[^ ]+)?$", value: to_string($message._opn_body), group_names: ["clientip", "httpident", "httpuser", "nginx_access_time", "httprequest", "httpstatus", "httpresponsebyte", "httpreferer", "httpuseragent", "nginx_extra"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+  let e = regex(pattern: " \"((?:\\\\.|[^\"\\\\])*+)\" sn=\"((?:\\\\.|[^\"\\\\])*+)\" rt=([^ ]+) ua=\"((?:\\\\.|[^\"\\\\])*+)\" us=\"((?:\\\\.|[^\"\\\\])*+)\" ut=\"((?:\\\\.|[^\"\\\\])*+)\" ul=\"((?:\\\\.|[^\"\\\\])*+)\" cs=([^ ]+)$", value: to_string($message._opn_body), group_names: ["httphost", "nginxserver", "nginx_request_time_raw", "upstream", "nginx_upstream_status_raw", "nginx_upstream_time_raw", "nginx_upstream_length_raw", "nginx_cache_status"]);
+  set_fields(fields: e, prefix: "_opn_x_");
+end

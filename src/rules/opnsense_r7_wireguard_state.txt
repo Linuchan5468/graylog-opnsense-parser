@@ -1,0 +1,9 @@
+rule "opnsense_r7_wireguard_state"
+when
+  ((to_string($message._opn_kind) == "wireguard_state") AND ((regex("^wireguard instance (.+) \\(([^()]+)\\) (started|can not reconfigure without stopping it first\\.)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^wireguard instance (.+) \\(([^()]+)\\) (started|can not reconfigure without stopping it first\\.)$", value: to_string($message._opn_body), group_names: ["vpn_instance", "interface", "system_detail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

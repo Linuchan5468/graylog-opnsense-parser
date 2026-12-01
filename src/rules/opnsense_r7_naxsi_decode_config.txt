@@ -1,0 +1,6 @@
+rule "opnsense_r7_naxsi_decode_config"
+when
+  (has_field("_opn_nx_kind") AND (has_field("_opn_nx_config") AND (to_string($message._opn_nx_config) != "")) AND (NOT ((regex("%(?![0-9a-fA-F]{2})", to_string($message._opn_nx_config))).matches == true)))
+then
+  set_field("naxsi_config", urldecode(value: to_string($message._opn_nx_config), charset: "UTF-8"));
+end

@@ -1,0 +1,12 @@
+rule "opnsense_r7_initialize"
+when
+  ((NOT has_field("opnsense_parser_version")) AND ((NOT has_field("vendor")) OR (to_string($message.vendor) == "OPNsense")))
+then
+  set_field("vendor", "OPNsense");
+  set_field("opnsense_parser_version", "1.6");
+  set_field("opnsense_parse_status", "unsupported");
+  set_field("_opn_raw", to_string($message.message));
+  set_field("_opn_body", to_string($message.message));
+  set_field("eventtime", $message.timestamp);
+  set_field("opnsense_time_source", "syslog");
+end

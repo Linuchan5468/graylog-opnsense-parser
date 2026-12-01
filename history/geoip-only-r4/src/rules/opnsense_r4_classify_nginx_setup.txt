@@ -1,0 +1,12 @@
+rule "opnsense_r4_classify_nginx_setup"
+when
+  ((to_string($message._opn_program) == "nginx") AND ((regex("^NGINX setup routine (started|completed)\\.$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "nginx_setup");
+  set_field("opnsense_format", "nginx_setup");
+  set_field("app", "nginx");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "setup");
+  set_field("opnsense_parse_status", "failed");
+end

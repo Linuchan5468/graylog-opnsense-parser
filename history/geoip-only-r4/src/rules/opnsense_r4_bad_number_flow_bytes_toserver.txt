@@ -1,0 +1,6 @@
+rule "opnsense_r4_bad_number_flow_bytes_toserver"
+when
+  ((has_field("_opn_x_flow_bytes_toserver") AND (to_string($message._opn_x_flow_bytes_toserver) != "") AND (to_string($message._opn_x_flow_bytes_toserver) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_bytes_toserver))).matches == true)))
+then
+  set_field("_opn_validation_failed", true);
+end

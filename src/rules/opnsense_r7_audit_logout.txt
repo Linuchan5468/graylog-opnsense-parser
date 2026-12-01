@@ -1,0 +1,9 @@
+rule "opnsense_r7_audit_logout"
+when
+  ((to_string($message._opn_kind) == "audit_logout") AND ((regex("^(/[^:]+): User logged out for user '([^']+)' from: (\\S+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(/[^:]+): User logged out for user '([^']+)' from: (\\S+)$", value: to_string($message._opn_body), group_names: ["audit_uri", "adminuser", "clientip"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

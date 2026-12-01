@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_firewall_alias"
+when
+  (has_field("_opn_x_firewall_alias") AND (to_string($message._opn_x_firewall_alias) != "") AND (to_string($message._opn_x_firewall_alias) != "-"))
+then
+  set_field("firewall_alias", to_string($message._opn_x_firewall_alias));
+end

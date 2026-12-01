@@ -1,0 +1,7 @@
+rule "opnsense_r4_eve_schema_recognized"
+when
+  ((to_string($message._opn_kind) == "eve_json") AND (has_field("_opn_x_suricata_event_type") AND (to_string($message._opn_x_suricata_event_type) != "") AND (to_string($message._opn_x_suricata_event_type) != "-")))
+then
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

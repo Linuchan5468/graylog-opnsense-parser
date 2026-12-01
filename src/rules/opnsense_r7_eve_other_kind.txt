@@ -1,0 +1,6 @@
+rule "opnsense_r7_eve_other_kind"
+when
+  ((to_string($message._opn_kind) == "eve_json") AND (NOT ((to_string($message.suricata_event_type) == "alert") OR (to_string($message.suricata_event_type) == "flow"))))
+then
+  set_field("eventaction", to_string($message.suricata_event_type));
+end

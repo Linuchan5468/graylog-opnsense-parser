@@ -1,0 +1,6 @@
+rule "opnsense_r4_number_tcpack"
+when
+  ((has_field("_opn_x_tcpack") AND (to_string($message._opn_x_tcpack) != "") AND (to_string($message._opn_x_tcpack) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpack))).matches == true))
+then
+  set_field("tcpack", to_long(to_string($message._opn_x_tcpack)));
+end

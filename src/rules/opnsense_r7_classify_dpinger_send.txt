@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_dpinger_send"
+when
+  ((to_string($message._opn_program) == "dpinger") AND ((regex("^(\\S+) ([0-9.]+): sendto error: ([0-9]+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "dpinger_send");
+  set_field("opnsense_format", "dpinger_send");
+  set_field("app", "dpinger");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "gateway_send_error");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "gateway_send_error");
+end

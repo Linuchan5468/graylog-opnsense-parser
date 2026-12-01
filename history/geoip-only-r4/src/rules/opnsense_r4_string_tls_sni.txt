@@ -1,0 +1,6 @@
+rule "opnsense_r4_string_tls_sni"
+when
+  (has_field("_opn_x_tls_sni") AND (to_string($message._opn_x_tls_sni) != "") AND (to_string($message._opn_x_tls_sni) != "-"))
+then
+  set_field("tls_sni", to_string($message._opn_x_tls_sni));
+end

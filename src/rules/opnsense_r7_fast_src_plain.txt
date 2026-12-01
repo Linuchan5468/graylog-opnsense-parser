@@ -1,0 +1,7 @@
+rule "opnsense_r7_fast_src_plain"
+when
+  (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND ((regex("^([^\\[\\]]+):([0-9]+)$", to_string($message._opn_x_fast_src))).matches == true))
+then
+  let r = regex(pattern: "^([^\\[\\]]+):([0-9]+)$", value: to_string($message._opn_x_fast_src), group_names: ["srcip", "srcport"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

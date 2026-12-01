@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_pkg_remove"
+when
+  ((to_string($message._opn_program) == "pkg-static") AND ((regex("^(\\S+) deinstalled$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "pkg_remove");
+  set_field("opnsense_format", "pkg_remove");
+  set_field("app", "pkg-static");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "package_remove");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "package_remove");
+end

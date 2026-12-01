@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_kernel_link"
+when
+  ((to_string($message._opn_program) == "kernel") AND ((regex("^(?:<[0-9]+>)?(?:\\[([0-9]+)\\] )?(\\S+): link state changed to (UP|DOWN)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "kernel_link");
+  set_field("opnsense_format", "kernel_link");
+  set_field("app", "kernel");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "link_state");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "link_state");
+end

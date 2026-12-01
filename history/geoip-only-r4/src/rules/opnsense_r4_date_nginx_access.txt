@@ -1,0 +1,9 @@
+rule "opnsense_r4_date_nginx_access"
+when
+  ((to_string($message._opn_kind) == "nginx_access") AND ((regex("^(?:(?:0[1-9]|[12][0-9]|3[01])/(?:Jan|Mar|May|Jul|Aug|Oct|Dec)/[0-9]{4}|(?:0[1-9]|[12][0-9]|30)/(?:Apr|Jun|Sep|Nov)/[0-9]{4}|(?:0[1-9]|1[0-9]|2[0-8])/Feb/[0-9]{4}|29/Feb/(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)):(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9] (?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_nginx_access_time))).matches == true))
+then
+  let d = parse_date(value: to_string($message._opn_x_nginx_access_time), pattern: "dd/MMM/yyyy:HH:mm:ss Z", timezone: "UTC", locale: "en");
+  set_field("eventtime", d);
+  set_field("_opn_time_parsed", true);
+  set_field("opnsense_time_source", "embedded");
+end

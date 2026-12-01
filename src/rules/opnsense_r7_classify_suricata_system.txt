@@ -1,0 +1,11 @@
+rule "opnsense_r7_classify_suricata_system"
+when
+  ((regex("^\\[[0-9]+\\] <[A-Za-z]+> -- ", to_string($message._opn_body))).matches == true)
+then
+  set_field("_opn_kind", "suricata_system");
+  set_field("opnsense_format", "suricata_system");
+  set_field("app", "suricata");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("opnsense_parse_status", "failed");
+end

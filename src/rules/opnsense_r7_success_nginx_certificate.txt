@@ -1,0 +1,6 @@
+rule "opnsense_r7_success_nginx_certificate"
+when
+  ((to_string($message._opn_kind) == "nginx_certificate") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND (((has_field("_opn_x_nginxserver") AND (to_string($message._opn_x_nginxserver) != "") AND (to_string($message._opn_x_nginxserver) != "-")) AND has_field("nginxserver"))))
+then
+  set_field("opnsense_parse_status", "parsed");
+end

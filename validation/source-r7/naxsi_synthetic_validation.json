@@ -1,0 +1,21 @@
+{
+  "targeted_cases": 19,
+  "missing_outer_client_case": 1,
+  "explicit_url_decode_cases": 3,
+  "synthetic_modes": [
+    "block",
+    "drop",
+    "learning",
+    "learning-drop",
+    "ignore",
+    "future"
+  ],
+  "multi_rule_index_tested": 23,
+  "raw_fields_and_order_and_reentry_preserved": true,
+  "cookie_target_index_tests_passed": true,
+  "structured_adapter_roundtrip_passed": true,
+  "content_not_copied": true,
+  "geoip_assignment_rules_identical_to_r6": 5,
+  "unknown_named_arguments": [],
+  "failures": []
+}

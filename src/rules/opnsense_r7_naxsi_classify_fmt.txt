@@ -1,0 +1,9 @@
+rule "opnsense_r7_naxsi_classify_fmt"
+when
+  (has_field("_opn_nx_kind") AND (to_string($message._opn_nx_kind) == "FMT"))
+then
+  set_field("opnsense_format", "naxsi_fmt");
+  set_field("naxsi_log_kind", "fmt");
+  set_field("logtype", "waf");
+  set_field("eventfamily", "security");
+end

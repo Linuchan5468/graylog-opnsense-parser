@@ -1,0 +1,6 @@
+rule "opnsense_r7_prefix_hostname"
+when
+  (has_field("_opn_tag_devname") AND (to_string($message._opn_tag_devname) != ""))
+then
+  set_field("devname", to_string($message._opn_tag_devname));
+end

@@ -1,0 +1,13 @@
+rule "opnsense_r4_audit_config_change"
+when
+  ((to_string($message._opn_kind) == "audit_text") AND ((regex("^user (.*?) changed configuration to (\\S+) in (\\S+)(?: (.*))?$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^user (.*?) changed configuration to (\\S+) in (\\S+)(?: (.*))?$", value: to_string($message._opn_body), group_names: ["audit_actor_raw", "configbackup", "configactor", "configdetail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("audit_subtype", "config_change");
+  set_field("logtype", "admin_audit");
+  set_field("eventaction", "config_change");
+  set_field("audit_detail", to_string($message._opn_body));
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

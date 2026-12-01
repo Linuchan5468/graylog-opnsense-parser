@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_value_zone"
+when
+  (has_field("_opn_nx_kind") AND ((regex("(?:^|&)zone=([^&]*)", to_string($message._opn_nx_blob))).matches == true))
+then
+  let r = regex(pattern: "(?:^|&)zone=([^&]*)", value: to_string($message._opn_nx_blob), group_names: ["zone"]);
+  set_fields(fields: r, prefix: "_opn_nx_");
+end

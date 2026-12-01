@@ -1,0 +1,8 @@
+rule "opnsense_r4_eve_json"
+when
+  (to_string($message._opn_kind) == "eve_json")
+then
+  let j = parse_json(to_string($message._opn_body));
+  let f = select_jsonpath(j, {eventtime_raw: "$.timestamp", suricata_event_type: "$.event_type", srcip: "$.src_ip", dstip: "$.dest_ip", srcport: "$.src_port", dstport: "$.dest_port", ipproto: "$.proto", flowid: "$.flow_id", communityid: "$.community_id", interface: "$.in_iface", action: "$.alert.action", signaturegid: "$.alert.gid", signatureid: "$.alert.signature_id", signaturerev: "$.alert.rev", signature: "$.alert.signature", category: "$.alert.category", ipsseverity: "$.alert.severity", app_proto: "$.app_proto", ipsdirection: "$.direction", icmptype: "$.icmp_type", icmpcode: "$.icmp_code", txid: "$.tx_id", flow_start: "$.flow.start", flow_end: "$.flow.end", flow_srcip: "$.flow.src_ip", flow_dstip: "$.flow.dest_ip", flow_srcport: "$.flow.src_port", flow_dstport: "$.flow.dest_port", flow_bytes_toserver: "$.flow.bytes_toserver", flow_bytes_toclient: "$.flow.bytes_toclient", flow_pkts_toserver: "$.flow.pkts_toserver", flow_pkts_toclient: "$.flow.pkts_toclient", tls_sni: "$.tls.sni", tls_subject: "$.tls.subject", tls_issuer: "$.tls.issuerdn", tls_version: "$.tls.version", tls_fingerprint: "$.tls.fingerprint", tls_ja3: "$.tls.ja3.hash", tls_ja3s: "$.tls.ja3s.hash", httphost: "$.http.hostname", httpmethod: "$.http.http_method", url: "$.http.url", httpversion: "$.http.protocol", httpuseragent: "$.http.http_user_agent", suricata_http_length: "$.http.length", httpserverport: "$.http.http_port", httpstatus: "$.http.status"});
+  set_fields(fields: f, prefix: "_opn_x_");
+end

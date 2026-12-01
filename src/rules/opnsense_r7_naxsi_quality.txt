@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_quality"
+when
+  (has_field("naxsi_log_kind") AND (to_string($message.naxsi_parse_status) != "parsed"))
+then
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "invalid_or_missing_naxsi_fields");
+end

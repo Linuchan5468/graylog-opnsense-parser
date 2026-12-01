@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_unbound_message"
+when
+  ((to_string($message._opn_program) == "unbound") AND ((regex("^\\[([0-9]+):([0-9]+)\\] ([a-z]+):\\s*(.+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "unbound_message");
+  set_field("opnsense_format", "unbound_message");
+  set_field("app", "unbound");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "resolver_message");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "resolver_message");
+end

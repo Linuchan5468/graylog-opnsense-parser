@@ -1,0 +1,9 @@
+rule "opnsense_r7_naxsi_marker_malformed"
+when
+  ((to_string($message.opnsense_format) == "nginx_error") AND ((regex("NAXSI_(?:EXLOG|FMT):", to_string($message.message))).matches == true) AND (NOT has_field("naxsi_log_kind")))
+then
+  set_field("naxsi_parse_status", "partial");
+  set_field("naxsi_parse_error", "unrecognized_naxsi_envelope");
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "unrecognized_naxsi_envelope");
+end

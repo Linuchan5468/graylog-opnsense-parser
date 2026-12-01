@@ -1,0 +1,9 @@
+rule "opnsense_r7_dpinger_monitor"
+when
+  ((to_string($message._opn_kind) == "dpinger_monitor") AND ((regex("^MONITOR: (\\S+) \\(Addr: ([0-9.]+) Alarm: (\\S+) -> (\\S+) RTT: ([0-9.]+) ms RTTd: ([0-9.]+) ms Loss: ([0-9.]+) %\\)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^MONITOR: (\\S+) \\(Addr: ([0-9.]+) Alarm: (\\S+) -> (\\S+) RTT: ([0-9.]+) ms RTTd: ([0-9.]+) ms Loss: ([0-9.]+) %\\)$", value: to_string($message._opn_body), group_names: ["gateway_name", "gateway_address", "old_status", "new_status", "gateway_rtt_raw", "gateway_rtt_deviation_raw", "gateway_loss_raw"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

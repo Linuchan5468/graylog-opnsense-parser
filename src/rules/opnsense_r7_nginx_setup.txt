@@ -1,0 +1,9 @@
+rule "opnsense_r7_nginx_setup"
+when
+  ((to_string($message._opn_kind) == "nginx_setup") AND ((regex("^NGINX setup routine (started|completed)\\.$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^NGINX setup routine (started|completed)\\.$", value: to_string($message._opn_body), group_names: ["result"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

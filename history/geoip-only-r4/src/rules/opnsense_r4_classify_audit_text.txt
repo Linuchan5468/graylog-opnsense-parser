@@ -1,0 +1,11 @@
+rule "opnsense_r4_classify_audit_text"
+when
+  ((regex("^(?:user |/[^ ]*: (?:Web GUI authentication error|Successful login|Session timed out)|no active session|session expired|uri )", to_string($message._opn_body))).matches == true)
+then
+  set_field("_opn_kind", "audit_text");
+  set_field("opnsense_format", "audit_text");
+  set_field("app", "audit");
+  set_field("logtype", "admin_audit");
+  set_field("eventfamily", "audit");
+  set_field("opnsense_parse_status", "failed");
+end

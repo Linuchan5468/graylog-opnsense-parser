@@ -1,0 +1,7 @@
+rule "opnsense_r7_classification_completeness"
+when
+  ((to_string($message.opnsense_parse_status) == "parsed") AND (NOT ((has_field("vendor") AND (to_string($message.vendor) != "")) AND (has_field("app") AND (to_string($message.app) != "")) AND (has_field("logtype") AND (to_string($message.logtype) != "")) AND (has_field("eventfamily") AND (to_string($message.eventfamily) != "")) AND (has_field("eventaction") AND (to_string($message.eventaction) != "")) AND (has_field("opnsense_format") AND (to_string($message.opnsense_format) != "")) AND (has_field("opnsense_parser_version") AND (to_string($message.opnsense_parser_version) != "")))))
+then
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "missing_classification_fields");
+end

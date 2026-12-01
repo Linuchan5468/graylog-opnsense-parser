@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_nginx_certificate"
+when
+  ((to_string($message._opn_program) == "nginx") AND ((regex("^NGINX setup: Certificate chain is empty for server (.+)\\.$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "nginx_certificate");
+  set_field("opnsense_format", "nginx_certificate");
+  set_field("app", "nginx");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "certificate_chain_empty");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "certificate_chain_empty");
+end

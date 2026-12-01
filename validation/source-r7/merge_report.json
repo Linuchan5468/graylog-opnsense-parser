@@ -1,0 +1,10 @@
+{
+  "parser_version": "1.6",
+  "revision": 7,
+  "base": "r6/parser1.5",
+  "geoip_five_assignments_preserved": true,
+  "naxsi_scope": "URL-encoded EXLOG/FMT in nginx error envelope; JSON NAXSI not supported in this revision",
+  "no_deduplication": true,
+  "no_content_field": true,
+  "new_fields": 15
+}

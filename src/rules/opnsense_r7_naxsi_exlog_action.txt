@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_exlog_action"
+when
+  (has_field("_opn_nx_kind") AND (to_string($message._opn_nx_kind) == "EXLOG"))
+then
+  set_field("eventaction", "waf_detection");
+  set_field("naxsi_decision", "unknown");
+end

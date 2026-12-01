@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_value_server"
+when
+  (has_field("_opn_nx_kind") AND ((regex("(?:^|&)server=([^&]*)", to_string($message._opn_nx_blob))).matches == true))
+then
+  let r = regex(pattern: "(?:^|&)server=([^&]*)", value: to_string($message._opn_nx_blob), group_names: ["server"]);
+  set_fields(fields: r, prefix: "_opn_nx_");
+end

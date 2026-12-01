@@ -1,0 +1,6 @@
+rule "opnsense_r7_ip_flow_srcip"
+when
+  ((has_field("_opn_x_flow_srcip") AND (to_string($message._opn_x_flow_srcip) != "") AND (to_string($message._opn_x_flow_srcip) != "-")) AND is_ip(value: to_string($message._opn_x_flow_srcip), attemptConversion: true))
+then
+  set_field("flow_srcip", to_string(to_ip(ip: to_string($message._opn_x_flow_srcip), defaultToNull: true)));
+end

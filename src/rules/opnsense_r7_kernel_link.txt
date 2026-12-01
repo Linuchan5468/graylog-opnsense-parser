@@ -1,0 +1,9 @@
+rule "opnsense_r7_kernel_link"
+when
+  ((to_string($message._opn_kind) == "kernel_link") AND ((regex("^(?:<[0-9]+>)?(?:\\[([0-9]+)\\] )?(\\S+): link state changed to (UP|DOWN)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(?:<[0-9]+>)?(?:\\[([0-9]+)\\] )?(\\S+): link state changed to (UP|DOWN)$", value: to_string($message._opn_body), group_names: ["kernel_uptime", "interface", "service_state"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

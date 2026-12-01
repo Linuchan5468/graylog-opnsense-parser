@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_package_install"
+when
+  ((to_string($message._opn_program) == "pkg-static") AND ((regex("^(\\S+) installed$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "package_install");
+  set_field("opnsense_format", "package_install");
+  set_field("app", "pkg-static");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "package_install");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "package_install");
+end

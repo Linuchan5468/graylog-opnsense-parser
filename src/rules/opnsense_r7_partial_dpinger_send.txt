@@ -1,0 +1,7 @@
+rule "opnsense_r7_partial_dpinger_send"
+when
+  ((to_string($message._opn_kind) == "dpinger_send") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (((has_field("_opn_x_gateway_name") AND (to_string($message._opn_x_gateway_name) != "") AND (to_string($message._opn_x_gateway_name) != "-")) AND has_field("gateway_name")) AND ((has_field("_opn_x_gateway_address") AND (to_string($message._opn_x_gateway_address) != "") AND (to_string($message._opn_x_gateway_address) != "-")) AND has_field("gateway_address")) AND ((has_field("_opn_x_system_error_code") AND (to_string($message._opn_x_system_error_code) != "") AND (to_string($message._opn_x_system_error_code) != "-")) AND has_field("system_error_code"))))))
+then
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "invalid_or_missing_fields");
+end

@@ -1,0 +1,5 @@
+{
+  "cases": 181,
+  "errors": [],
+  "engine": "Java Pattern / URLDecoder / String split; direct source contract verification, not Graylog registry runtime"
+}

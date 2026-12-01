@@ -1,0 +1,8 @@
+rule "opnsense_r7_eve_alert_kind"
+when
+  ((to_string($message._opn_kind) == "eve_json") AND (to_string($message.suricata_event_type) == "alert"))
+then
+  set_field("logtype", "ips");
+  set_field("eventfamily", "security");
+  set_field("eventaction", "alert");
+end

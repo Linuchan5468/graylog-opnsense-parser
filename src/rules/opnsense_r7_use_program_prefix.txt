@@ -1,0 +1,7 @@
+rule "opnsense_r7_use_program_prefix"
+when
+  has_field("_opn_tag_body")
+then
+  set_field("_opn_body", to_string($message._opn_tag_body));
+  set_field("_opn_program", to_string($message._opn_tag_program));
+end

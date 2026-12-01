@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_lighttpd_context"
+when
+  (((to_string($message._opn_program) == "lighttpd") AND ((regex("^\\((.+)\\.([0-9]+)\\) (.+)$", to_string($message._opn_body))).matches == true)) AND (NOT ((regex("^\\((.+)\\.([0-9]+)\\) ((?:establishing connection failed:|gw-server re-enabled:).+)$", to_string($message._opn_body))).matches == true)))
+then
+  set_field("_opn_kind", "lighttpd_context");
+  set_field("opnsense_format", "lighttpd_context");
+  set_field("app", "lighttpd");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "service_message");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "service_message");
+end

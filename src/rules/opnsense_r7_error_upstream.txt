@@ -1,0 +1,7 @@
+rule "opnsense_r7_error_upstream"
+when
+  ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )upstream: \"((?:\\\\.|[^\"\\\\])*+)\"", to_string($message._opn_x_nginx_error_detail))).matches == true))
+then
+  let r = regex(pattern: "(?:^|, )upstream: \"((?:\\\\.|[^\"\\\\])*+)\"", value: to_string($message._opn_x_nginx_error_detail), group_names: ["upstream"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

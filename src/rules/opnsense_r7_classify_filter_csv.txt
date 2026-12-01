@@ -1,0 +1,11 @@
+rule "opnsense_r7_classify_filter_csv"
+when
+  ((to_string($message._opn_program) == "filterlog") OR ((regex("^[^,]*,[^,]*,[^,]*,[^,]*,[^,]+,[^,]+,[^,]+,(?:in|out|in/out),[46],", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "filter_csv");
+  set_field("opnsense_format", "filter_csv");
+  set_field("app", "filterlog");
+  set_field("logtype", "firewall");
+  set_field("eventfamily", "network");
+  set_field("opnsense_parse_status", "failed");
+end

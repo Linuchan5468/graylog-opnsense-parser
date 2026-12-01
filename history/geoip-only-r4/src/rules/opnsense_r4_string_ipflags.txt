@@ -1,0 +1,6 @@
+rule "opnsense_r4_string_ipflags"
+when
+  (has_field("_opn_x_ipflags") AND (to_string($message._opn_x_ipflags) != "") AND (to_string($message._opn_x_ipflags) != "-"))
+then
+  set_field("ipflags", to_string($message._opn_x_ipflags));
+end

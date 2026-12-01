@@ -1,0 +1,7 @@
+rule "opnsense_r7_fast_tunnel_src"
+when
+  (((to_string($message._opn_kind) == "fast_alert") AND (lowercase(to_string($message._opn_x_ipproto)) == "ip-in-ip")) AND ((regex("^([0-9.]+):0$", to_string($message._opn_x_fast_src))).matches == true))
+then
+  let r = regex(pattern: "^([0-9.]+):0$", value: to_string($message._opn_x_fast_src), group_names: ["srcip"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

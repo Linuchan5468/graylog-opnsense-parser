@@ -1,0 +1,3014 @@
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_initialize"
++rule "opnsense_r4_initialize"
+ when
+   ((NOT has_field("opnsense_parser_version")) AND ((NOT has_field("vendor")) OR (to_string($message.vendor) == "OPNsense")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_rfc5424"
++rule "opnsense_r4_rfc5424"
+ when
+   (true AND ((regex("^(?:<[0-9]{1,3}>)?1 (\\S+) (\\S+) (\\S+) \\S+ \\S+ (?:-|(?:\\[(?:[^\\]\\\\]|\\\\.)*\\])+) (.*)$", to_string($message._opn_raw))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_rfc3164"
++rule "opnsense_r4_rfc3164"
+ when
+   (true AND ((regex("^(?:<[0-9]{1,3}>)?[A-Z][a-z]{2} +[0-9]{1,2} [0-9]{2}:[0-9]{2}:[0-9]{2} (\\S+) (\\S+?)(?:\\[[0-9]+\\])?: (.*)$", to_string($message._opn_raw))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_decoded_program"
++rule "opnsense_r4_decoded_program"
+ when
+   has_field("application_name")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_decoded_source"
++rule "opnsense_r4_decoded_source"
+ when
+   ((NOT has_field("devname")) AND has_field("source"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_1"
++rule "opnsense_r4_continue_1"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_use_envelope"
++rule "opnsense_r4_use_envelope"
+ when
+   has_field("_opn_env_body")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_2"
++rule "opnsense_r4_continue_2"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_program_prefix"
++rule "opnsense_r4_program_prefix"
+ when
+   (true AND ((regex("^(?:(\\S+) )?(filterlog|nginx|suricata|audit)(?:\\[[0-9]+\\])?: (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_3"
++rule "opnsense_r4_continue_3"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_use_program_prefix"
++rule "opnsense_r4_use_program_prefix"
+ when
+   has_field("_opn_tag_body")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_prefix_hostname"
++rule "opnsense_r4_prefix_hostname"
+ when
+   (has_field("_opn_tag_devname") AND (to_string($message._opn_tag_devname) != ""))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_4"
++rule "opnsense_r4_continue_4"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_filter_csv"
++rule "opnsense_r4_classify_filter_csv"
+ when
+   ((to_string($message._opn_program) == "filterlog") OR ((regex("^[^,]*,[^,]*,[^,]*,[^,]*,[^,]+,[^,]+,[^,]+,(?:in|out|in/out),[46],", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_eve_json"
++rule "opnsense_r4_classify_eve_json"
+ when
+   ((regex("^\\s*\\{.*\"event_type\"\\s*:", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_fast_alert"
++rule "opnsense_r4_classify_fast_alert"
+ when
+   ((regex("^\\[(?:(?:Drop|wDrop|Reject|wReject)\\] \\[)?[0-9]+:[0-9]+:[0-9]+\\]", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_suricata_system"
++rule "opnsense_r4_classify_suricata_system"
+ when
+   ((regex("^\\[[0-9]+\\] <[A-Za-z]+> -- ", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_nginx_access"
++rule "opnsense_r4_classify_nginx_access"
+ when
+   ((regex("^\\S+ \\S+ \\S+ \\[[0-9]{2}/[A-Za-z]{3}/[0-9]{4}:", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_nginx_error"
++rule "opnsense_r4_classify_nginx_error"
+ when
+   ((regex("^[0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} \\[(?:emerg|alert|crit|error|warn|notice|info|debug)\\]", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_audit_text"
++rule "opnsense_r4_classify_audit_text"
+ when
+   ((regex("^(?:user |/[^ ]*: (?:Web GUI authentication error|Successful login|Session timed out)|no active session|session expired|uri )", to_string($message._opn_body))).matches == true)
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_5"
++rule "opnsense_r4_continue_5"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_configd_action"
++rule "opnsense_r4_classify_configd_action"
+ when
+   ((to_string($message._opn_program) == "configd.py") AND ((regex("^action (allowed|denied) (\\S+) for user (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_configd_request"
++rule "opnsense_r4_classify_configd_request"
+ when
+   ((to_string($message._opn_program) == "configd.py") AND ((regex("^\\[([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\\] (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_configd_result"
++rule "opnsense_r4_classify_configd_result"
+ when
+   ((to_string($message._opn_program) == "configd.py") AND ((regex("^message ([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}) (.*?) returned (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_configd_template_start"
++rule "opnsense_r4_classify_configd_template_start"
+ when
+   ((to_string($message._opn_program) == "configd.py") AND ((regex("^generate template container (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_configd_template_file"
++rule "opnsense_r4_classify_configd_template_file"
+ when
+   ((to_string($message._opn_program) == "configd.py") AND ((regex("^(\\S+) generated (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_lighttpd_backend"
++rule "opnsense_r4_classify_lighttpd_backend"
+ when
+   ((to_string($message._opn_program) == "lighttpd") AND ((regex("^\\((.+)\\.([0-9]+)\\) ((?:establishing connection failed:|gw-server re-enabled:).+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_nginx_certificate"
++rule "opnsense_r4_classify_nginx_certificate"
+ when
+   ((to_string($message._opn_program) == "nginx") AND ((regex("^NGINX setup: Certificate chain is empty for server (.+)\\.$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_classify_nginx_setup"
++rule "opnsense_r4_classify_nginx_setup"
+ when
+   ((to_string($message._opn_program) == "nginx") AND ((regex("^NGINX setup routine (started|completed)\\.$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_filter_ipv4"
++rule "opnsense_r4_filter_ipv4"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(4),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*)(?:,(.*))?$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_filter_ipv6"
++rule "opnsense_r4_filter_ipv6"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(6),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*)(?:,(.*))?$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_nginx_access"
++rule "opnsense_r4_nginx_access"
+ when
+   ((to_string($message._opn_kind) == "nginx_access") AND ((regex("^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] \"((?:\\\\.|[^\"\\\\])*+)\" ([0-9]{3}) ([0-9]+|-) \"((?:\\\\.|[^\"\\\\])*+)\" \"((?:\\\\.|[^\"\\\\])*+)\"(?: \"((?:\\\\.|[^\"\\\\])*+)\")?(?: \"(?:\\\\.|[^\"\\\\])*+\" sn=\"(?:\\\\.|[^\"\\\\])*+\" rt=[^ ]+ ua=\"(?:\\\\.|[^\"\\\\])*+\" us=\"(?:\\\\.|[^\"\\\\])*+\" ut=\"(?:\\\\.|[^\"\\\\])*+\" ul=\"(?:\\\\.|[^\"\\\\])*+\" cs=[^ ]+)?$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_nginx_error"
++rule "opnsense_r4_nginx_error"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("^([0-9]{4}/[0-9]{2}/[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}) \\[([a-z]+)\\] ([0-9]+)#([0-9]+):(?: \\*([0-9]+))? (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_eve_json"
++rule "opnsense_r4_eve_json"
+ when
+   (to_string($message._opn_kind) == "eve_json")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_alert"
++rule "opnsense_r4_fast_alert"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND ((regex("^(?:\\[(Drop|wDrop|Reject|wReject)\\] )?\\[([0-9]+):([0-9]+):([0-9]+)\\] (.*?) \\[Classification: (.*?)\\] \\[Priority: ([0-9]+)\\] \\{([^}]+)\\} (.*?) -> (.*?)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_suricata_system"
++rule "opnsense_r4_suricata_system"
+ when
+   ((to_string($message._opn_kind) == "suricata_system") AND ((regex("^\\[([0-9]+)\\] <([A-Za-z]+)> -- (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_config_change"
++rule "opnsense_r4_audit_config_change"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^user (.*?) changed configuration to (\\S+) in (\\S+)(?: (.*))?$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_login_success"
++rule "opnsense_r4_audit_login_success"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^([^ ]+): Successful login for user '([^']+)' from: (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_auth_success"
++rule "opnsense_r4_audit_auth_success"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^user (\\S+) authenticated successfully for (\\S+) (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_auth_failure_could_not"
++rule "opnsense_r4_audit_auth_failure_could_not"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^user (\\S+) could not authenticate for ([^. ]+)\\. (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_auth_failure_backend"
++rule "opnsense_r4_audit_auth_failure_backend"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^user (\\S+) failed authentication for (\\S+) (.*)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_auth_failure_webgui"
++rule "opnsense_r4_audit_auth_failure_webgui"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^([^ ]+): Web GUI authentication error for '([^']+)' from (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_session_timeout"
++rule "opnsense_r4_audit_session_timeout"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^([^ ]+): Session timed out for user '([^']+)' from: (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_session_expired"
++rule "opnsense_r4_audit_session_expired"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^session expired \\((\\S+) @ ([^)]+)\\)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_access_denied"
++rule "opnsense_r4_audit_access_denied"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^uri (.*?) not accessible for user (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_session_missing"
++rule "opnsense_r4_audit_session_missing"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND ((regex("^no active session, user not found \\(called \"([^\"]*)\" @ ([^)]+)\\)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_6"
++rule "opnsense_r4_continue_6"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_configd_action"
++rule "opnsense_r4_configd_action"
+ when
+   ((to_string($message._opn_kind) == "configd_action") AND ((regex("^action (allowed|denied) (\\S+) for user (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_configd_request"
++rule "opnsense_r4_configd_request"
+ when
+   ((to_string($message._opn_kind) == "configd_request") AND ((regex("^\\[([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12})\\] (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_configd_result"
++rule "opnsense_r4_configd_result"
+ when
+   ((to_string($message._opn_kind) == "configd_result") AND ((regex("^message ([0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}) (.*?) returned (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_configd_template_start"
++rule "opnsense_r4_configd_template_start"
+ when
+   ((to_string($message._opn_kind) == "configd_template_start") AND ((regex("^generate template container (\\S+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_configd_template_file"
++rule "opnsense_r4_configd_template_file"
+ when
+   ((to_string($message._opn_kind) == "configd_template_file") AND ((regex("^(\\S+) generated (.+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_lighttpd_backend"
++rule "opnsense_r4_lighttpd_backend"
+ when
+   ((to_string($message._opn_kind) == "lighttpd_backend") AND ((regex("^\\((.+)\\.([0-9]+)\\) ((?:establishing connection failed:|gw-server re-enabled:).+)$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_nginx_certificate"
++rule "opnsense_r4_nginx_certificate"
+ when
+   ((to_string($message._opn_kind) == "nginx_certificate") AND ((regex("^NGINX setup: Certificate chain is empty for server (.+)\\.$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_nginx_setup"
++rule "opnsense_r4_nginx_setup"
+ when
+   ((to_string($message._opn_kind) == "nginx_setup") AND ((regex("^NGINX setup routine (started|completed)\\.$", to_string($message._opn_body))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_eve_schema_recognized"
++rule "opnsense_r4_eve_schema_recognized"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND (has_field("_opn_x_suricata_event_type") AND (to_string($message._opn_x_suricata_event_type) != "") AND (to_string($message._opn_x_suricata_event_type) != "-")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_tcp_minimum"
++rule "opnsense_r4_tcp_minimum"
+ when
+   (((to_string($message._opn_kind) == "filter_csv") AND (lowercase(to_string($message._opn_x_ipproto)) == "tcp")) AND ((regex("^([0-9]+),([0-9]+),(-?[0-9]+),([^,]*)(?:,(.*))?$", to_string($message._opn_x_filter_tail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_tcp_complete"
++rule "opnsense_r4_tcp_complete"
+ when
+   (((to_string($message._opn_kind) == "filter_csv") AND (lowercase(to_string($message._opn_x_ipproto)) == "tcp")) AND ((regex("^([0-9]+),([0-9]+),(-?[0-9]+),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(.*)$", to_string($message._opn_x_filter_tail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_udp"
++rule "opnsense_r4_udp"
+ when
+   (((to_string($message._opn_kind) == "filter_csv") AND (lowercase(to_string($message._opn_x_ipproto)) == "udp")) AND ((regex("^([0-9]+),([0-9]+),([0-9]+)$", to_string($message._opn_x_filter_tail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_generic_payload"
++rule "opnsense_r4_generic_payload"
+ when
+   (((to_string($message._opn_kind) == "filter_csv") AND (NOT ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp")))) AND ((regex("^datalength=([0-9]+)$", to_string($message._opn_x_filter_tail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_icmp_raw"
++rule "opnsense_r4_icmp_raw"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_src_bracket"
++rule "opnsense_r4_fast_src_bracket"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND ((regex("^\\[([^\\]]+)\\]:([0-9]+)$", to_string($message._opn_x_fast_src))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_src_plain"
++rule "opnsense_r4_fast_src_plain"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND ((regex("^([^\\[\\]]+):([0-9]+)$", to_string($message._opn_x_fast_src))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_src_noport"
++rule "opnsense_r4_fast_src_noport"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (NOT ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND (NOT ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND is_ip(value: to_string($message._opn_x_fast_src), attemptConversion: true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_dst_bracket"
++rule "opnsense_r4_fast_dst_bracket"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND ((regex("^\\[([^\\]]+)\\]:([0-9]+)$", to_string($message._opn_x_fast_dst))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_dst_plain"
++rule "opnsense_r4_fast_dst_plain"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND ((regex("^([^\\[\\]]+):([0-9]+)$", to_string($message._opn_x_fast_dst))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_dst_noport"
++rule "opnsense_r4_fast_dst_noport"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (NOT ((lowercase(to_string($message._opn_x_ipproto)) == "tcp") OR (lowercase(to_string($message._opn_x_ipproto)) == "udp") OR (lowercase(to_string($message._opn_x_ipproto)) == "sctp"))) AND (NOT ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND is_ip(value: to_string($message._opn_x_fast_dst), attemptConversion: true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_src"
++rule "opnsense_r4_fast_icmp_src"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^([^\\[\\]]+):([0-9]+)$", to_string($message._opn_x_fast_src))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_src_bracket"
++rule "opnsense_r4_fast_icmp_src_bracket"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^\\[([^\\]]+)\\]:([0-9]+)$", to_string($message._opn_x_fast_src))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_src_v4_no_type"
++rule "opnsense_r4_fast_icmp_src_v4_no_type"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^([0-9.]+)$", to_string($message._opn_x_fast_src))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_dst"
++rule "opnsense_r4_fast_icmp_dst"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^([^\\[\\]]+):([0-9]+)$", to_string($message._opn_x_fast_dst))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_dst_bracket"
++rule "opnsense_r4_fast_icmp_dst_bracket"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^\\[([^\\]]+)\\]:([0-9]+)$", to_string($message._opn_x_fast_dst))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_icmp_dst_v4_no_type"
++rule "opnsense_r4_fast_icmp_dst_v4_no_type"
+ when
+   (((to_string($message._opn_kind) == "fast_alert") AND ((lowercase(to_string($message._opn_x_ipproto)) == "icmp") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmpv6") OR (lowercase(to_string($message._opn_x_ipproto)) == "icmp6") OR (lowercase(to_string($message._opn_x_ipproto)) == "ipv6-icmp"))) AND ((regex("^([0-9.]+)$", to_string($message._opn_x_fast_dst))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_audit_actor"
++rule "opnsense_r4_audit_actor"
+ when
+   (has_field("_opn_x_audit_actor_raw") AND ((regex("^\\(?([^()@]+)\\)?(?:@(.+))?$", to_string($message._opn_x_audit_actor_raw))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_request"
++rule "opnsense_r4_request"
+ when
+   (has_field("_opn_x_httprequest") AND ((regex("^(\\S+) (\\S+) (HTTP/[0-9.]+)$", to_string($message._opn_x_httprequest))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_clientip"
++rule "opnsense_r4_error_clientip"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )client: ([^,]+)", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_nginxserver"
++rule "opnsense_r4_error_nginxserver"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )server: ([^,]*)", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_httprequest"
++rule "opnsense_r4_error_httprequest"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )request: \"((?:\\\\.|[^\"\\\\])*+)\"", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_upstream"
++rule "opnsense_r4_error_upstream"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )upstream: \"((?:\\\\.|[^\"\\\\])*+)\"", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_httphost"
++rule "opnsense_r4_error_httphost"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )host: \"((?:\\\\.|[^\"\\\\])*+)\"", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_httpreferer"
++rule "opnsense_r4_error_httpreferer"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("(?:^|, )referrer: \"((?:\\\\.|[^\"\\\\])*+)\"", to_string($message._opn_x_nginx_error_detail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_7"
++rule "opnsense_r4_continue_7"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_error_request"
++rule "opnsense_r4_error_request"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("^(\\S+) (\\S+) (HTTP/[0-9.]+)$", to_string($message._opn_x_httprequest))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_tcp_sequence_range"
++rule "opnsense_r4_tcp_sequence_range"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^([0-9]+):([0-9]+)$", to_string($message._opn_x_tcpseq))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_8"
++rule "opnsense_r4_continue_8"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,6 +1,6 @@
+-rule "opnsense_r3_ip_srcip"
++rule "opnsense_r4_ip_srcip"
+ when
+   ((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND is_ip(value: to_string($message._opn_x_srcip), attemptConversion: true))
+ then
+-  set_field("srcip", to_ip(ip: to_string($message._opn_x_srcip), defaultToNull: true));
++  set_field("srcip", to_string(to_ip(ip: to_string($message._opn_x_srcip), defaultToNull: true)));
+ end
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_ip_srcip"
++rule "opnsense_r4_bad_ip_srcip"
+ when
+   ((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND (NOT is_ip(value: to_string($message._opn_x_srcip), attemptConversion: true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,6 +1,6 @@
+-rule "opnsense_r3_ip_dstip"
++rule "opnsense_r4_ip_dstip"
+ when
+   ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND is_ip(value: to_string($message._opn_x_dstip), attemptConversion: true))
+ then
+-  set_field("dstip", to_ip(ip: to_string($message._opn_x_dstip), defaultToNull: true));
++  set_field("dstip", to_string(to_ip(ip: to_string($message._opn_x_dstip), defaultToNull: true)));
+ end
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_ip_dstip"
++rule "opnsense_r4_bad_ip_dstip"
+ when
+   ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND (NOT is_ip(value: to_string($message._opn_x_dstip), attemptConversion: true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_srcport"
++rule "opnsense_r4_number_srcport"
+ when
+   ((has_field("_opn_x_srcport") AND (to_string($message._opn_x_srcport) != "") AND (to_string($message._opn_x_srcport) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_srcport))).matches == true) AND (to_long(to_string($message._opn_x_srcport)) <= 65535)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_srcport"
++rule "opnsense_r4_bad_number_srcport"
+ when
+   ((has_field("_opn_x_srcport") AND (to_string($message._opn_x_srcport) != "") AND (to_string($message._opn_x_srcport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_srcport))).matches == true) AND (to_long(to_string($message._opn_x_srcport)) <= 65535))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_dstport"
++rule "opnsense_r4_number_dstport"
+ when
+   ((has_field("_opn_x_dstport") AND (to_string($message._opn_x_dstport) != "") AND (to_string($message._opn_x_dstport) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_dstport))).matches == true) AND (to_long(to_string($message._opn_x_dstport)) <= 65535)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_dstport"
++rule "opnsense_r4_bad_number_dstport"
+ when
+   ((has_field("_opn_x_dstport") AND (to_string($message._opn_x_dstport) != "") AND (to_string($message._opn_x_dstport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_dstport))).matches == true) AND (to_long(to_string($message._opn_x_dstport)) <= 65535))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_proto"
++rule "opnsense_r4_number_proto"
+ when
+   ((has_field("_opn_x_proto") AND (to_string($message._opn_x_proto) != "") AND (to_string($message._opn_x_proto) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_proto))).matches == true) AND (to_long(to_string($message._opn_x_proto)) <= 255)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_proto"
++rule "opnsense_r4_bad_number_proto"
+ when
+   ((has_field("_opn_x_proto") AND (to_string($message._opn_x_proto) != "") AND (to_string($message._opn_x_proto) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_proto))).matches == true) AND (to_long(to_string($message._opn_x_proto)) <= 255))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ipproto"
++rule "opnsense_r4_string_ipproto"
+ when
+   (has_field("_opn_x_ipproto") AND (to_string($message._opn_x_ipproto) != "") AND (to_string($message._opn_x_ipproto) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_action"
++rule "opnsense_r4_string_action"
+ when
+   (has_field("_opn_x_action") AND (to_string($message._opn_x_action) != "") AND (to_string($message._opn_x_action) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_policyid"
++rule "opnsense_r4_string_policyid"
+ when
+   (has_field("_opn_x_policyid") AND (to_string($message._opn_x_policyid) != "") AND (to_string($message._opn_x_policyid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_policyuuid"
++rule "opnsense_r4_string_policyuuid"
+ when
+   (has_field("_opn_x_policyuuid") AND (to_string($message._opn_x_policyuuid) != "") AND (to_string($message._opn_x_policyuuid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_subruleid"
++rule "opnsense_r4_string_subruleid"
+ when
+   (has_field("_opn_x_subruleid") AND (to_string($message._opn_x_subruleid) != "") AND (to_string($message._opn_x_subruleid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_anchor"
++rule "opnsense_r4_string_anchor"
+ when
+   (has_field("_opn_x_anchor") AND (to_string($message._opn_x_anchor) != "") AND (to_string($message._opn_x_anchor) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_interface"
++rule "opnsense_r4_string_interface"
+ when
+   (has_field("_opn_x_interface") AND (to_string($message._opn_x_interface) != "") AND (to_string($message._opn_x_interface) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_reason"
++rule "opnsense_r4_string_reason"
+ when
+   (has_field("_opn_x_reason") AND (to_string($message._opn_x_reason) != "") AND (to_string($message._opn_x_reason) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_direction"
++rule "opnsense_r4_string_direction"
+ when
+   (has_field("_opn_x_direction") AND (to_string($message._opn_x_direction) != "") AND (to_string($message._opn_x_direction) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_ipversion"
++rule "opnsense_r4_number_ipversion"
+ when
+   ((has_field("_opn_x_ipversion") AND (to_string($message._opn_x_ipversion) != "") AND (to_string($message._opn_x_ipversion) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipversion))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_ipversion"
++rule "opnsense_r4_bad_number_ipversion"
+ when
+   ((has_field("_opn_x_ipversion") AND (to_string($message._opn_x_ipversion) != "") AND (to_string($message._opn_x_ipversion) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipversion))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_packetlength"
++rule "opnsense_r4_number_packetlength"
+ when
+   ((has_field("_opn_x_packetlength") AND (to_string($message._opn_x_packetlength) != "") AND (to_string($message._opn_x_packetlength) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_packetlength))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_packetlength"
++rule "opnsense_r4_bad_number_packetlength"
+ when
+   ((has_field("_opn_x_packetlength") AND (to_string($message._opn_x_packetlength) != "") AND (to_string($message._opn_x_packetlength) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_packetlength))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_datalength"
++rule "opnsense_r4_number_datalength"
+ when
+   ((has_field("_opn_x_datalength") AND (to_string($message._opn_x_datalength) != "") AND (to_string($message._opn_x_datalength) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_datalength))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_datalength"
++rule "opnsense_r4_bad_number_datalength"
+ when
+   ((has_field("_opn_x_datalength") AND (to_string($message._opn_x_datalength) != "") AND (to_string($message._opn_x_datalength) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_datalength))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_ttl"
++rule "opnsense_r4_number_ttl"
+ when
+   ((has_field("_opn_x_ttl") AND (to_string($message._opn_x_ttl) != "") AND (to_string($message._opn_x_ttl) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ttl))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_ttl"
++rule "opnsense_r4_bad_number_ttl"
+ when
+   ((has_field("_opn_x_ttl") AND (to_string($message._opn_x_ttl) != "") AND (to_string($message._opn_x_ttl) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ttl))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_hoplimit"
++rule "opnsense_r4_number_hoplimit"
+ when
+   ((has_field("_opn_x_hoplimit") AND (to_string($message._opn_x_hoplimit) != "") AND (to_string($message._opn_x_hoplimit) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_hoplimit))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_hoplimit"
++rule "opnsense_r4_bad_number_hoplimit"
+ when
+   ((has_field("_opn_x_hoplimit") AND (to_string($message._opn_x_hoplimit) != "") AND (to_string($message._opn_x_hoplimit) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_hoplimit))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ipflags"
++rule "opnsense_r4_string_ipflags"
+ when
+   (has_field("_opn_x_ipflags") AND (to_string($message._opn_x_ipflags) != "") AND (to_string($message._opn_x_ipflags) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tcpflags"
++rule "opnsense_r4_string_tcpflags"
+ when
+   (has_field("_opn_x_tcpflags") AND (to_string($message._opn_x_tcpflags) != "") AND (to_string($message._opn_x_tcpflags) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_tcpseq"
++rule "opnsense_r4_number_tcpseq"
+ when
+   ((has_field("_opn_x_tcpseq") AND (to_string($message._opn_x_tcpseq) != "") AND (to_string($message._opn_x_tcpseq) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpseq))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_tcpseq"
++rule "opnsense_r4_bad_number_tcpseq"
+ when
+   ((has_field("_opn_x_tcpseq") AND (to_string($message._opn_x_tcpseq) != "") AND (to_string($message._opn_x_tcpseq) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpseq))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_tcpack"
++rule "opnsense_r4_number_tcpack"
+ when
+   ((has_field("_opn_x_tcpack") AND (to_string($message._opn_x_tcpack) != "") AND (to_string($message._opn_x_tcpack) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpack))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_tcpack"
++rule "opnsense_r4_bad_number_tcpack"
+ when
+   ((has_field("_opn_x_tcpack") AND (to_string($message._opn_x_tcpack) != "") AND (to_string($message._opn_x_tcpack) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpack))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_tcpwindow"
++rule "opnsense_r4_number_tcpwindow"
+ when
+   ((has_field("_opn_x_tcpwindow") AND (to_string($message._opn_x_tcpwindow) != "") AND (to_string($message._opn_x_tcpwindow) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpwindow))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_tcpwindow"
++rule "opnsense_r4_bad_number_tcpwindow"
+ when
+   ((has_field("_opn_x_tcpwindow") AND (to_string($message._opn_x_tcpwindow) != "") AND (to_string($message._opn_x_tcpwindow) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpwindow))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_tcpurg"
++rule "opnsense_r4_number_tcpurg"
+ when
+   ((has_field("_opn_x_tcpurg") AND (to_string($message._opn_x_tcpurg) != "") AND (to_string($message._opn_x_tcpurg) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpurg))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_tcpurg"
++rule "opnsense_r4_bad_number_tcpurg"
+ when
+   ((has_field("_opn_x_tcpurg") AND (to_string($message._opn_x_tcpurg) != "") AND (to_string($message._opn_x_tcpurg) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpurg))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tcpoptions"
++rule "opnsense_r4_string_tcpoptions"
+ when
+   (has_field("_opn_x_tcpoptions") AND (to_string($message._opn_x_tcpoptions) != "") AND (to_string($message._opn_x_tcpoptions) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_icmp_detail"
++rule "opnsense_r4_string_icmp_detail"
+ when
+   (has_field("_opn_x_icmp_detail") AND (to_string($message._opn_x_icmp_detail) != "") AND (to_string($message._opn_x_icmp_detail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_filter_tail"
++rule "opnsense_r4_string_filter_tail"
+ when
+   (has_field("_opn_x_filter_tail") AND (to_string($message._opn_x_filter_tail) != "") AND (to_string($message._opn_x_filter_tail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,6 +1,6 @@
+-rule "opnsense_r3_ip_clientip"
++rule "opnsense_r4_ip_clientip"
+ when
+   ((has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")) AND is_ip(value: to_string($message._opn_x_clientip), attemptConversion: true))
+ then
+-  set_field("srcip", to_ip(ip: to_string($message._opn_x_clientip), defaultToNull: true));
++  set_field("srcip", to_string(to_ip(ip: to_string($message._opn_x_clientip), defaultToNull: true)));
+ end
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_ip_clientip"
++rule "opnsense_r4_bad_ip_clientip"
+ when
+   ((has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")) AND (NOT is_ip(value: to_string($message._opn_x_clientip), attemptConversion: true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpmethod"
++rule "opnsense_r4_string_httpmethod"
+ when
+   (has_field("_opn_x_httpmethod") AND (to_string($message._opn_x_httpmethod) != "") AND (to_string($message._opn_x_httpmethod) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httprequest"
++rule "opnsense_r4_string_httprequest"
+ when
+   (has_field("_opn_x_httprequest") AND (to_string($message._opn_x_httprequest) != "") AND (to_string($message._opn_x_httprequest) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_url"
++rule "opnsense_r4_string_url"
+ when
+   (has_field("_opn_x_url") AND (to_string($message._opn_x_url) != "") AND (to_string($message._opn_x_url) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpversion"
++rule "opnsense_r4_string_httpversion"
+ when
+   (has_field("_opn_x_httpversion") AND (to_string($message._opn_x_httpversion) != "") AND (to_string($message._opn_x_httpversion) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_httpstatus"
++rule "opnsense_r4_number_httpstatus"
+ when
+   ((has_field("_opn_x_httpstatus") AND (to_string($message._opn_x_httpstatus) != "") AND (to_string($message._opn_x_httpstatus) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpstatus))).matches == true) AND (to_long(to_string($message._opn_x_httpstatus)) >= 100) AND (to_long(to_string($message._opn_x_httpstatus)) <= 599)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_httpstatus"
++rule "opnsense_r4_bad_number_httpstatus"
+ when
+   ((has_field("_opn_x_httpstatus") AND (to_string($message._opn_x_httpstatus) != "") AND (to_string($message._opn_x_httpstatus) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpstatus))).matches == true) AND (to_long(to_string($message._opn_x_httpstatus)) >= 100) AND (to_long(to_string($message._opn_x_httpstatus)) <= 599))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_httpresponsebyte"
++rule "opnsense_r4_number_httpresponsebyte"
+ when
+   ((has_field("_opn_x_httpresponsebyte") AND (to_string($message._opn_x_httpresponsebyte) != "") AND (to_string($message._opn_x_httpresponsebyte) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpresponsebyte))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_httpresponsebyte"
++rule "opnsense_r4_bad_number_httpresponsebyte"
+ when
+   ((has_field("_opn_x_httpresponsebyte") AND (to_string($message._opn_x_httpresponsebyte) != "") AND (to_string($message._opn_x_httpresponsebyte) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpresponsebyte))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpreferer"
++rule "opnsense_r4_string_httpreferer"
+ when
+   (has_field("_opn_x_httpreferer") AND (to_string($message._opn_x_httpreferer) != "") AND (to_string($message._opn_x_httpreferer) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpuseragent"
++rule "opnsense_r4_string_httpuseragent"
+ when
+   (has_field("_opn_x_httpuseragent") AND (to_string($message._opn_x_httpuseragent) != "") AND (to_string($message._opn_x_httpuseragent) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_extra"
++rule "opnsense_r4_string_nginx_extra"
+ when
+   (has_field("_opn_x_nginx_extra") AND (to_string($message._opn_x_nginx_extra) != "") AND (to_string($message._opn_x_nginx_extra) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginxlevel"
++rule "opnsense_r4_string_nginxlevel"
+ when
+   (has_field("_opn_x_nginxlevel") AND (to_string($message._opn_x_nginxlevel) != "") AND (to_string($message._opn_x_nginxlevel) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_nginxpid"
++rule "opnsense_r4_number_nginxpid"
+ when
+   ((has_field("_opn_x_nginxpid") AND (to_string($message._opn_x_nginxpid) != "") AND (to_string($message._opn_x_nginxpid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_nginxpid))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_nginxpid"
++rule "opnsense_r4_bad_number_nginxpid"
+ when
+   ((has_field("_opn_x_nginxpid") AND (to_string($message._opn_x_nginxpid) != "") AND (to_string($message._opn_x_nginxpid) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_nginxpid))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_nginxthread"
++rule "opnsense_r4_number_nginxthread"
+ when
+   ((has_field("_opn_x_nginxthread") AND (to_string($message._opn_x_nginxthread) != "") AND (to_string($message._opn_x_nginxthread) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_nginxthread))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_nginxthread"
++rule "opnsense_r4_bad_number_nginxthread"
+ when
+   ((has_field("_opn_x_nginxthread") AND (to_string($message._opn_x_nginxthread) != "") AND (to_string($message._opn_x_nginxthread) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_nginxthread))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginxconnectionid"
++rule "opnsense_r4_string_nginxconnectionid"
+ when
+   (has_field("_opn_x_nginxconnectionid") AND (to_string($message._opn_x_nginxconnectionid) != "") AND (to_string($message._opn_x_nginxconnectionid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginxserver"
++rule "opnsense_r4_string_nginxserver"
+ when
+   (has_field("_opn_x_nginxserver") AND (to_string($message._opn_x_nginxserver) != "") AND (to_string($message._opn_x_nginxserver) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httphost"
++rule "opnsense_r4_string_httphost"
+ when
+   (has_field("_opn_x_httphost") AND (to_string($message._opn_x_httphost) != "") AND (to_string($message._opn_x_httphost) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_upstream"
++rule "opnsense_r4_string_upstream"
+ when
+   (has_field("_opn_x_upstream") AND (to_string($message._opn_x_upstream) != "") AND (to_string($message._opn_x_upstream) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_error_detail"
++rule "opnsense_r4_string_nginx_error_detail"
+ when
+   (has_field("_opn_x_nginx_error_detail") AND (to_string($message._opn_x_nginx_error_detail) != "") AND (to_string($message._opn_x_nginx_error_detail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_flowid"
++rule "opnsense_r4_string_flowid"
+ when
+   (has_field("_opn_x_flowid") AND (to_string($message._opn_x_flowid) != "") AND (to_string($message._opn_x_flowid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_communityid"
++rule "opnsense_r4_string_communityid"
+ when
+   (has_field("_opn_x_communityid") AND (to_string($message._opn_x_communityid) != "") AND (to_string($message._opn_x_communityid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_signatureid"
++rule "opnsense_r4_number_signatureid"
+ when
+   ((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signatureid))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_signatureid"
++rule "opnsense_r4_bad_number_signatureid"
+ when
+   ((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signatureid))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_signaturegid"
++rule "opnsense_r4_number_signaturegid"
+ when
+   ((has_field("_opn_x_signaturegid") AND (to_string($message._opn_x_signaturegid) != "") AND (to_string($message._opn_x_signaturegid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signaturegid))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_signaturegid"
++rule "opnsense_r4_bad_number_signaturegid"
+ when
+   ((has_field("_opn_x_signaturegid") AND (to_string($message._opn_x_signaturegid) != "") AND (to_string($message._opn_x_signaturegid) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signaturegid))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_signaturerev"
++rule "opnsense_r4_number_signaturerev"
+ when
+   ((has_field("_opn_x_signaturerev") AND (to_string($message._opn_x_signaturerev) != "") AND (to_string($message._opn_x_signaturerev) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signaturerev))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_signaturerev"
++rule "opnsense_r4_bad_number_signaturerev"
+ when
+   ((has_field("_opn_x_signaturerev") AND (to_string($message._opn_x_signaturerev) != "") AND (to_string($message._opn_x_signaturerev) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signaturerev))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_signature"
++rule "opnsense_r4_string_signature"
+ when
+   (has_field("_opn_x_signature") AND (to_string($message._opn_x_signature) != "") AND (to_string($message._opn_x_signature) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_category"
++rule "opnsense_r4_string_category"
+ when
+   (has_field("_opn_x_category") AND (to_string($message._opn_x_category) != "") AND (to_string($message._opn_x_category) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_ipsseverity"
++rule "opnsense_r4_number_ipsseverity"
+ when
+   ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipsseverity))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_ipsseverity"
++rule "opnsense_r4_bad_number_ipsseverity"
+ when
+   ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipsseverity))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_app_proto"
++rule "opnsense_r4_string_app_proto"
+ when
+   (has_field("_opn_x_app_proto") AND (to_string($message._opn_x_app_proto) != "") AND (to_string($message._opn_x_app_proto) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ipsdirection"
++rule "opnsense_r4_string_ipsdirection"
+ when
+   (has_field("_opn_x_ipsdirection") AND (to_string($message._opn_x_ipsdirection) != "") AND (to_string($message._opn_x_ipsdirection) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,6 +1,6 @@
+-rule "opnsense_r3_ip_flow_srcip"
++rule "opnsense_r4_ip_flow_srcip"
+ when
+   ((has_field("_opn_x_flow_srcip") AND (to_string($message._opn_x_flow_srcip) != "") AND (to_string($message._opn_x_flow_srcip) != "-")) AND is_ip(value: to_string($message._opn_x_flow_srcip), attemptConversion: true))
+ then
+-  set_field("flow_srcip", to_ip(ip: to_string($message._opn_x_flow_srcip), defaultToNull: true));
++  set_field("flow_srcip", to_string(to_ip(ip: to_string($message._opn_x_flow_srcip), defaultToNull: true)));
+ end
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_ip_flow_srcip"
++rule "opnsense_r4_bad_ip_flow_srcip"
+ when
+   ((has_field("_opn_x_flow_srcip") AND (to_string($message._opn_x_flow_srcip) != "") AND (to_string($message._opn_x_flow_srcip) != "-")) AND (NOT is_ip(value: to_string($message._opn_x_flow_srcip), attemptConversion: true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,6 +1,6 @@
+-rule "opnsense_r3_ip_flow_dstip"
++rule "opnsense_r4_ip_flow_dstip"
+ when
+   ((has_field("_opn_x_flow_dstip") AND (to_string($message._opn_x_flow_dstip) != "") AND (to_string($message._opn_x_flow_dstip) != "-")) AND is_ip(value: to_string($message._opn_x_flow_dstip), attemptConversion: true))
+ then
+-  set_field("flow_dstip", to_ip(ip: to_string($message._opn_x_flow_dstip), defaultToNull: true));
++  set_field("flow_dstip", to_string(to_ip(ip: to_string($message._opn_x_flow_dstip), defaultToNull: true)));
+ end
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_ip_flow_dstip"
++rule "opnsense_r4_bad_ip_flow_dstip"
+ when
+   ((has_field("_opn_x_flow_dstip") AND (to_string($message._opn_x_flow_dstip) != "") AND (to_string($message._opn_x_flow_dstip) != "-")) AND (NOT is_ip(value: to_string($message._opn_x_flow_dstip), attemptConversion: true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_srcport"
++rule "opnsense_r4_number_flow_srcport"
+ when
+   ((has_field("_opn_x_flow_srcport") AND (to_string($message._opn_x_flow_srcport) != "") AND (to_string($message._opn_x_flow_srcport) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_srcport))).matches == true) AND (to_long(to_string($message._opn_x_flow_srcport)) <= 65535)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_srcport"
++rule "opnsense_r4_bad_number_flow_srcport"
+ when
+   ((has_field("_opn_x_flow_srcport") AND (to_string($message._opn_x_flow_srcport) != "") AND (to_string($message._opn_x_flow_srcport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_srcport))).matches == true) AND (to_long(to_string($message._opn_x_flow_srcport)) <= 65535))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_dstport"
++rule "opnsense_r4_number_flow_dstport"
+ when
+   ((has_field("_opn_x_flow_dstport") AND (to_string($message._opn_x_flow_dstport) != "") AND (to_string($message._opn_x_flow_dstport) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_dstport))).matches == true) AND (to_long(to_string($message._opn_x_flow_dstport)) <= 65535)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_dstport"
++rule "opnsense_r4_bad_number_flow_dstport"
+ when
+   ((has_field("_opn_x_flow_dstport") AND (to_string($message._opn_x_flow_dstport) != "") AND (to_string($message._opn_x_flow_dstport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_dstport))).matches == true) AND (to_long(to_string($message._opn_x_flow_dstport)) <= 65535))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_bytes_toserver"
++rule "opnsense_r4_number_flow_bytes_toserver"
+ when
+   ((has_field("_opn_x_flow_bytes_toserver") AND (to_string($message._opn_x_flow_bytes_toserver) != "") AND (to_string($message._opn_x_flow_bytes_toserver) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_bytes_toserver))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_bytes_toserver"
++rule "opnsense_r4_bad_number_flow_bytes_toserver"
+ when
+   ((has_field("_opn_x_flow_bytes_toserver") AND (to_string($message._opn_x_flow_bytes_toserver) != "") AND (to_string($message._opn_x_flow_bytes_toserver) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_bytes_toserver))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_bytes_toclient"
++rule "opnsense_r4_number_flow_bytes_toclient"
+ when
+   ((has_field("_opn_x_flow_bytes_toclient") AND (to_string($message._opn_x_flow_bytes_toclient) != "") AND (to_string($message._opn_x_flow_bytes_toclient) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_bytes_toclient))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_bytes_toclient"
++rule "opnsense_r4_bad_number_flow_bytes_toclient"
+ when
+   ((has_field("_opn_x_flow_bytes_toclient") AND (to_string($message._opn_x_flow_bytes_toclient) != "") AND (to_string($message._opn_x_flow_bytes_toclient) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_bytes_toclient))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_pkts_toserver"
++rule "opnsense_r4_number_flow_pkts_toserver"
+ when
+   ((has_field("_opn_x_flow_pkts_toserver") AND (to_string($message._opn_x_flow_pkts_toserver) != "") AND (to_string($message._opn_x_flow_pkts_toserver) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_pkts_toserver))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_pkts_toserver"
++rule "opnsense_r4_bad_number_flow_pkts_toserver"
+ when
+   ((has_field("_opn_x_flow_pkts_toserver") AND (to_string($message._opn_x_flow_pkts_toserver) != "") AND (to_string($message._opn_x_flow_pkts_toserver) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_pkts_toserver))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_flow_pkts_toclient"
++rule "opnsense_r4_number_flow_pkts_toclient"
+ when
+   ((has_field("_opn_x_flow_pkts_toclient") AND (to_string($message._opn_x_flow_pkts_toclient) != "") AND (to_string($message._opn_x_flow_pkts_toclient) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_pkts_toclient))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_flow_pkts_toclient"
++rule "opnsense_r4_bad_number_flow_pkts_toclient"
+ when
+   ((has_field("_opn_x_flow_pkts_toclient") AND (to_string($message._opn_x_flow_pkts_toclient) != "") AND (to_string($message._opn_x_flow_pkts_toclient) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_flow_pkts_toclient))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_suricata_event_type"
++rule "opnsense_r4_string_suricata_event_type"
+ when
+   (has_field("_opn_x_suricata_event_type") AND (to_string($message._opn_x_suricata_event_type) != "") AND (to_string($message._opn_x_suricata_event_type) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_adminuser"
++rule "opnsense_r4_string_adminuser"
+ when
+   (has_field("_opn_x_adminuser") AND (to_string($message._opn_x_adminuser) != "") AND (to_string($message._opn_x_adminuser) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_authresult"
++rule "opnsense_r4_string_authresult"
+ when
+   (has_field("_opn_x_authresult") AND (to_string($message._opn_x_authresult) != "") AND (to_string($message._opn_x_authresult) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_authservice"
++rule "opnsense_r4_string_authservice"
+ when
+   (has_field("_opn_x_authservice") AND (to_string($message._opn_x_authservice) != "") AND (to_string($message._opn_x_authservice) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_configbackup"
++rule "opnsense_r4_string_configbackup"
+ when
+   (has_field("_opn_x_configbackup") AND (to_string($message._opn_x_configbackup) != "") AND (to_string($message._opn_x_configbackup) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_configactor"
++rule "opnsense_r4_string_configactor"
+ when
+   (has_field("_opn_x_configactor") AND (to_string($message._opn_x_configactor) != "") AND (to_string($message._opn_x_configactor) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_audit_detail"
++rule "opnsense_r4_string_audit_detail"
+ when
+   (has_field("_opn_x_audit_detail") AND (to_string($message._opn_x_audit_detail) != "") AND (to_string($message._opn_x_audit_detail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_audit_actor_raw"
++rule "opnsense_r4_string_audit_actor_raw"
+ when
+   (has_field("_opn_x_audit_actor_raw") AND (to_string($message._opn_x_audit_actor_raw) != "") AND (to_string($message._opn_x_audit_actor_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_authbackend"
++rule "opnsense_r4_string_authbackend"
+ when
+   (has_field("_opn_x_authbackend") AND (to_string($message._opn_x_authbackend) != "") AND (to_string($message._opn_x_authbackend) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_icmptype"
++rule "opnsense_r4_number_icmptype"
+ when
+   ((has_field("_opn_x_icmptype") AND (to_string($message._opn_x_icmptype) != "") AND (to_string($message._opn_x_icmptype) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_icmptype))).matches == true) AND (to_long(to_string($message._opn_x_icmptype)) <= 255)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_icmptype"
++rule "opnsense_r4_bad_number_icmptype"
+ when
+   ((has_field("_opn_x_icmptype") AND (to_string($message._opn_x_icmptype) != "") AND (to_string($message._opn_x_icmptype) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_icmptype))).matches == true) AND (to_long(to_string($message._opn_x_icmptype)) <= 255))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_icmpcode"
++rule "opnsense_r4_number_icmpcode"
+ when
+   ((has_field("_opn_x_icmpcode") AND (to_string($message._opn_x_icmpcode) != "") AND (to_string($message._opn_x_icmpcode) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_icmpcode))).matches == true) AND (to_long(to_string($message._opn_x_icmpcode)) <= 255)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_icmpcode"
++rule "opnsense_r4_bad_number_icmpcode"
+ when
+   ((has_field("_opn_x_icmpcode") AND (to_string($message._opn_x_icmpcode) != "") AND (to_string($message._opn_x_icmpcode) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_icmpcode))).matches == true) AND (to_long(to_string($message._opn_x_icmpcode)) <= 255))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_txid"
++rule "opnsense_r4_string_txid"
+ when
+   (has_field("_opn_x_txid") AND (to_string($message._opn_x_txid) != "") AND (to_string($message._opn_x_txid) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_sni"
++rule "opnsense_r4_string_tls_sni"
+ when
+   (has_field("_opn_x_tls_sni") AND (to_string($message._opn_x_tls_sni) != "") AND (to_string($message._opn_x_tls_sni) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_subject"
++rule "opnsense_r4_string_tls_subject"
+ when
+   (has_field("_opn_x_tls_subject") AND (to_string($message._opn_x_tls_subject) != "") AND (to_string($message._opn_x_tls_subject) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_issuer"
++rule "opnsense_r4_string_tls_issuer"
+ when
+   (has_field("_opn_x_tls_issuer") AND (to_string($message._opn_x_tls_issuer) != "") AND (to_string($message._opn_x_tls_issuer) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_version"
++rule "opnsense_r4_string_tls_version"
+ when
+   (has_field("_opn_x_tls_version") AND (to_string($message._opn_x_tls_version) != "") AND (to_string($message._opn_x_tls_version) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_fingerprint"
++rule "opnsense_r4_string_tls_fingerprint"
+ when
+   (has_field("_opn_x_tls_fingerprint") AND (to_string($message._opn_x_tls_fingerprint) != "") AND (to_string($message._opn_x_tls_fingerprint) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_eventtime_raw"
++rule "opnsense_r4_string_eventtime_raw"
+ when
+   (has_field("_opn_x_eventtime_raw") AND (to_string($message._opn_x_eventtime_raw) != "") AND (to_string($message._opn_x_eventtime_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_audit_subtype"
++rule "opnsense_r4_string_audit_subtype"
+ when
+   (has_field("_opn_x_audit_subtype") AND (to_string($message._opn_x_audit_subtype) != "") AND (to_string($message._opn_x_audit_subtype) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_suricata_action_raw"
++rule "opnsense_r4_string_suricata_action_raw"
+ when
+   (has_field("_opn_x_suricata_action_raw") AND (to_string($message._opn_x_suricata_action_raw) != "") AND (to_string($message._opn_x_suricata_action_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tos"
++rule "opnsense_r4_string_tos"
+ when
+   (has_field("_opn_x_tos") AND (to_string($message._opn_x_tos) != "") AND (to_string($message._opn_x_tos) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ecn"
++rule "opnsense_r4_string_ecn"
+ when
+   (has_field("_opn_x_ecn") AND (to_string($message._opn_x_ecn) != "") AND (to_string($message._opn_x_ecn) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_ipid"
++rule "opnsense_r4_number_ipid"
+ when
+   ((has_field("_opn_x_ipid") AND (to_string($message._opn_x_ipid) != "") AND (to_string($message._opn_x_ipid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipid))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_ipid"
++rule "opnsense_r4_bad_number_ipid"
+ when
+   ((has_field("_opn_x_ipid") AND (to_string($message._opn_x_ipid) != "") AND (to_string($message._opn_x_ipid) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipid))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_ipoffset"
++rule "opnsense_r4_number_ipoffset"
+ when
+   ((has_field("_opn_x_ipoffset") AND (to_string($message._opn_x_ipoffset) != "") AND (to_string($message._opn_x_ipoffset) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipoffset))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_ipoffset"
++rule "opnsense_r4_bad_number_ipoffset"
+ when
+   ((has_field("_opn_x_ipoffset") AND (to_string($message._opn_x_ipoffset) != "") AND (to_string($message._opn_x_ipoffset) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_ipoffset))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ipclass"
++rule "opnsense_r4_string_ipclass"
+ when
+   (has_field("_opn_x_ipclass") AND (to_string($message._opn_x_ipclass) != "") AND (to_string($message._opn_x_ipclass) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_ipflow"
++rule "opnsense_r4_string_ipflow"
+ when
+   (has_field("_opn_x_ipflow") AND (to_string($message._opn_x_ipflow) != "") AND (to_string($message._opn_x_ipflow) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_tcpseqend"
++rule "opnsense_r4_number_tcpseqend"
+ when
+   ((has_field("_opn_x_tcpseqend") AND (to_string($message._opn_x_tcpseqend) != "") AND (to_string($message._opn_x_tcpseqend) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpseqend))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_tcpseqend"
++rule "opnsense_r4_bad_number_tcpseqend"
+ when
+   ((has_field("_opn_x_tcpseqend") AND (to_string($message._opn_x_tcpseqend) != "") AND (to_string($message._opn_x_tcpseqend) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpseqend))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpident"
++rule "opnsense_r4_string_httpident"
+ when
+   (has_field("_opn_x_httpident") AND (to_string($message._opn_x_httpident) != "") AND (to_string($message._opn_x_httpident) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_httpuser"
++rule "opnsense_r4_string_httpuser"
+ when
+   (has_field("_opn_x_httpuser") AND (to_string($message._opn_x_httpuser) != "") AND (to_string($message._opn_x_httpuser) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_suricata_pid"
++rule "opnsense_r4_number_suricata_pid"
+ when
+   ((has_field("_opn_x_suricata_pid") AND (to_string($message._opn_x_suricata_pid) != "") AND (to_string($message._opn_x_suricata_pid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_suricata_pid))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_suricata_pid"
++rule "opnsense_r4_bad_number_suricata_pid"
+ when
+   ((has_field("_opn_x_suricata_pid") AND (to_string($message._opn_x_suricata_pid) != "") AND (to_string($message._opn_x_suricata_pid) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_suricata_pid))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_suricata_level"
++rule "opnsense_r4_string_suricata_level"
+ when
+   (has_field("_opn_x_suricata_level") AND (to_string($message._opn_x_suricata_level) != "") AND (to_string($message._opn_x_suricata_level) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_suricata_detail"
++rule "opnsense_r4_string_suricata_detail"
+ when
+   (has_field("_opn_x_suricata_detail") AND (to_string($message._opn_x_suricata_detail) != "") AND (to_string($message._opn_x_suricata_detail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_ja3"
++rule "opnsense_r4_string_tls_ja3"
+ when
+   (has_field("_opn_x_tls_ja3") AND (to_string($message._opn_x_tls_ja3) != "") AND (to_string($message._opn_x_tls_ja3) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_tls_ja3s"
++rule "opnsense_r4_string_tls_ja3s"
+ when
+   (has_field("_opn_x_tls_ja3s") AND (to_string($message._opn_x_tls_ja3s) != "") AND (to_string($message._opn_x_tls_ja3s) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_suricata_http_length"
++rule "opnsense_r4_number_suricata_http_length"
+ when
+   ((has_field("_opn_x_suricata_http_length") AND (to_string($message._opn_x_suricata_http_length) != "") AND (to_string($message._opn_x_suricata_http_length) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_suricata_http_length))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_suricata_http_length"
++rule "opnsense_r4_bad_number_suricata_http_length"
+ when
+   ((has_field("_opn_x_suricata_http_length") AND (to_string($message._opn_x_suricata_http_length) != "") AND (to_string($message._opn_x_suricata_http_length) != "-")) AND (NOT ((regex("^[0-9]{1,18}$", to_string($message._opn_x_suricata_http_length))).matches == true)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_httpserverport"
++rule "opnsense_r4_number_httpserverport"
+ when
+   ((has_field("_opn_x_httpserverport") AND (to_string($message._opn_x_httpserverport) != "") AND (to_string($message._opn_x_httpserverport) != "-")) AND (((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpserverport))).matches == true) AND (to_long(to_string($message._opn_x_httpserverport)) <= 65535)))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_number_httpserverport"
++rule "opnsense_r4_bad_number_httpserverport"
+ when
+   ((has_field("_opn_x_httpserverport") AND (to_string($message._opn_x_httpserverport) != "") AND (to_string($message._opn_x_httpserverport) != "-")) AND (NOT (((regex("^[0-9]{1,18}$", to_string($message._opn_x_httpserverport))).matches == true) AND (to_long(to_string($message._opn_x_httpserverport)) <= 65535))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_tcp_payload"
++rule "opnsense_r4_bad_tcp_payload"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^-", to_string($message._opn_x_datalength))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_tcp_message"
++rule "opnsense_r4_bad_tcp_message"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND ((regex("(?:errormsg=|\\[bad |\\[\\|)", to_string($message._opn_x_filter_tail))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_eventtime_raw"
++rule "opnsense_r4_date_eventtime_raw"
+ when
+   ((has_field("_opn_x_eventtime_raw") AND (to_string($message._opn_x_eventtime_raw) != "") AND (to_string($message._opn_x_eventtime_raw) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_eventtime_raw))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_eventtime_raw_fraction"
++rule "opnsense_r4_date_eventtime_raw_fraction"
+ when
+   ((has_field("_opn_x_eventtime_raw") AND (to_string($message._opn_x_eventtime_raw) != "") AND (to_string($message._opn_x_eventtime_raw) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{1,9}(?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_eventtime_raw))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_flow_start"
++rule "opnsense_r4_date_flow_start"
+ when
+   ((has_field("_opn_x_flow_start") AND (to_string($message._opn_x_flow_start) != "") AND (to_string($message._opn_x_flow_start) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_flow_start))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_flow_start_fraction"
++rule "opnsense_r4_date_flow_start_fraction"
+ when
+   ((has_field("_opn_x_flow_start") AND (to_string($message._opn_x_flow_start) != "") AND (to_string($message._opn_x_flow_start) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{1,9}(?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_flow_start))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_flow_end"
++rule "opnsense_r4_date_flow_end"
+ when
+   ((has_field("_opn_x_flow_end") AND (to_string($message._opn_x_flow_end) != "") AND (to_string($message._opn_x_flow_end) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_flow_end))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_flow_end_fraction"
++rule "opnsense_r4_date_flow_end_fraction"
+ when
+   ((has_field("_opn_x_flow_end") AND (to_string($message._opn_x_flow_end) != "") AND (to_string($message._opn_x_flow_end) != "-")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{1,9}(?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_flow_end))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_nginx_access"
++rule "opnsense_r4_date_nginx_access"
+ when
+   ((to_string($message._opn_kind) == "nginx_access") AND ((regex("^(?:(?:0[1-9]|[12][0-9]|3[01])/(?:Jan|Mar|May|Jul|Aug|Oct|Dec)/[0-9]{4}|(?:0[1-9]|[12][0-9]|30)/(?:Apr|Jun|Sep|Nov)/[0-9]{4}|(?:0[1-9]|1[0-9]|2[0-8])/Feb/[0-9]{4}|29/Feb/(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)):(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9] (?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_x_nginx_access_time))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_date_nginx_error"
++rule "opnsense_r4_date_nginx_error"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND ((regex("^(?:[0-9]{4}/(?:(?:0[13578]|1[02])/(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)/(?:0[1-9]|[12][0-9]|30)|02/(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)/02/29) (?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$", to_string($message._opn_x_nginx_error_time))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_9"
++rule "opnsense_r4_continue_9"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_request_time_raw"
++rule "opnsense_r4_string_nginx_request_time_raw"
+ when
+   (has_field("_opn_x_nginx_request_time_raw") AND (to_string($message._opn_x_nginx_request_time_raw) != "") AND (to_string($message._opn_x_nginx_request_time_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_upstream_status_raw"
++rule "opnsense_r4_string_nginx_upstream_status_raw"
+ when
+   (has_field("_opn_x_nginx_upstream_status_raw") AND (to_string($message._opn_x_nginx_upstream_status_raw) != "") AND (to_string($message._opn_x_nginx_upstream_status_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_upstream_time_raw"
++rule "opnsense_r4_string_nginx_upstream_time_raw"
+ when
+   (has_field("_opn_x_nginx_upstream_time_raw") AND (to_string($message._opn_x_nginx_upstream_time_raw) != "") AND (to_string($message._opn_x_nginx_upstream_time_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_upstream_length_raw"
++rule "opnsense_r4_string_nginx_upstream_length_raw"
+ when
+   (has_field("_opn_x_nginx_upstream_length_raw") AND (to_string($message._opn_x_nginx_upstream_length_raw) != "") AND (to_string($message._opn_x_nginx_upstream_length_raw) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_nginx_cache_status"
++rule "opnsense_r4_string_nginx_cache_status"
+ when
+   (has_field("_opn_x_nginx_cache_status") AND (to_string($message._opn_x_nginx_cache_status) != "") AND (to_string($message._opn_x_nginx_cache_status) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_system_detail"
++rule "opnsense_r4_string_system_detail"
+ when
+   (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_config_action"
++rule "opnsense_r4_string_config_action"
+ when
+   (has_field("_opn_x_config_action") AND (to_string($message._opn_x_config_action) != "") AND (to_string($message._opn_x_config_action) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_request_id"
++rule "opnsense_r4_string_request_id"
+ when
+   (has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_config_arguments"
++rule "opnsense_r4_string_config_arguments"
+ when
+   (has_field("_opn_x_config_arguments") AND (to_string($message._opn_x_config_arguments) != "") AND (to_string($message._opn_x_config_arguments) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_result"
++rule "opnsense_r4_string_result"
+ when
+   (has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_config_template"
++rule "opnsense_r4_string_config_template"
+ when
+   (has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_config_file"
++rule "opnsense_r4_string_config_file"
+ when
+   (has_field("_opn_x_config_file") AND (to_string($message._opn_x_config_file) != "") AND (to_string($message._opn_x_config_file) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_string_system_source_file"
++rule "opnsense_r4_string_system_source_file"
+ when
+   (has_field("_opn_x_system_source_file") AND (to_string($message._opn_x_system_source_file) != "") AND (to_string($message._opn_x_system_source_file) != "-"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_number_system_source_line"
++rule "opnsense_r4_number_system_source_line"
+ when
+   ((has_field("_opn_x_system_source_line") AND (to_string($message._opn_x_system_source_line) != "") AND (to_string($message._opn_x_system_source_line) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_system_source_line))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_web_client_source"
++rule "opnsense_r4_web_client_source"
+ when
+   (has_field("clientip") AND (has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_urlpath"
++rule "opnsense_r4_urlpath"
+ when
+   (has_field("url") AND ((regex("^([^?]*)(?:\\?.*)?$", to_string($message.url))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_action_Drop"
++rule "opnsense_r4_fast_action_Drop"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "Drop"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_action_Reject"
++rule "opnsense_r4_fast_action_Reject"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "Reject"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_action_wDrop"
++rule "opnsense_r4_fast_action_wDrop"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "wDrop"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_fast_action_wReject"
++rule "opnsense_r4_fast_action_wReject"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "wReject"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_eve_alert_kind"
++rule "opnsense_r4_eve_alert_kind"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND (to_string($message.suricata_event_type) == "alert"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_eve_flow_kind"
++rule "opnsense_r4_eve_flow_kind"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND (to_string($message.suricata_event_type) == "flow"))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_eve_other_kind"
++rule "opnsense_r4_eve_other_kind"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND (NOT ((to_string($message.suricata_event_type) == "alert") OR (to_string($message.suricata_event_type) == "flow"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_header_timestamp"
++rule "opnsense_r4_header_timestamp"
+ when
+   (has_field("_opn_env_headertime") AND (NOT has_field("_opn_time_parsed")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_env_headertime))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_header_timestamp_fraction"
++rule "opnsense_r4_header_timestamp_fraction"
+ when
+   (has_field("_opn_env_headertime") AND (NOT has_field("_opn_time_parsed")) AND ((regex("^(?:[0-9]{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12][0-9]|3[01])|(?:0[469]|11)-(?:0[1-9]|[12][0-9]|30)|02-(?:0[1-9]|1[0-9]|2[0-8]))|(?:[0-9]{2}(?:0[48]|[2468][048]|[13579][26])|(?:[02468][048]|[13579][26])00)-02-29)T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{1,9}(?:Z|[+-](?:(?:0[0-9]|1[0-3]):?[0-5][0-9]|14:?00))$", to_string($message._opn_env_headertime))).matches == true))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_date_flow_start"
++rule "opnsense_r4_bad_date_flow_start"
+ when
+   ((has_field("_opn_x_flow_start") AND (to_string($message._opn_x_flow_start) != "") AND (to_string($message._opn_x_flow_start) != "-")) AND (NOT has_field("flow_start")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_bad_date_flow_end"
++rule "opnsense_r4_bad_date_flow_end"
+ when
+   ((has_field("_opn_x_flow_end") AND (to_string($message._opn_x_flow_end) != "") AND (to_string($message._opn_x_flow_end) != "-")) AND (NOT has_field("flow_end")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_10"
++rule "opnsense_r4_continue_10"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_filter_csv"
++rule "opnsense_r4_success_filter_csv"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip")) AND ((has_field("_opn_x_proto") AND (to_string($message._opn_x_proto) != "") AND (to_string($message._opn_x_proto) != "-")) AND has_field("proto")) AND ((has_field("_opn_x_ipversion") AND (to_string($message._opn_x_ipversion) != "") AND (to_string($message._opn_x_ipversion) != "-")) AND has_field("ipversion")) AND ((has_field("_opn_x_packetlength") AND (to_string($message._opn_x_packetlength) != "") AND (to_string($message._opn_x_packetlength) != "-")) AND has_field("packetlength")) AND ((has_field("_opn_x_policyid") AND (to_string($message._opn_x_policyid) != "") AND (to_string($message._opn_x_policyid) != "-")) AND has_field("policyid")) AND ((has_field("_opn_x_interface") AND (to_string($message._opn_x_interface) != "") AND (to_string($message._opn_x_interface) != "-")) AND has_field("interface")) AND ((has_field("_opn_x_action") AND (to_string($message._opn_x_action) != "") AND (to_string($message._opn_x_action) != "-")) AND has_field("action")) AND ((has_field("_opn_x_direction") AND (to_string($message._opn_x_direction) != "") AND (to_string($message._opn_x_direction) != "-")) AND has_field("direction"))) AND has_field("_opn_transport_complete")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_filter_csv"
++rule "opnsense_r4_partial_filter_csv"
+ when
+   ((to_string($message._opn_kind) == "filter_csv") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip")) AND ((has_field("_opn_x_proto") AND (to_string($message._opn_x_proto) != "") AND (to_string($message._opn_x_proto) != "-")) AND has_field("proto")) AND ((has_field("_opn_x_ipversion") AND (to_string($message._opn_x_ipversion) != "") AND (to_string($message._opn_x_ipversion) != "-")) AND has_field("ipversion")) AND ((has_field("_opn_x_packetlength") AND (to_string($message._opn_x_packetlength) != "") AND (to_string($message._opn_x_packetlength) != "-")) AND has_field("packetlength")) AND ((has_field("_opn_x_policyid") AND (to_string($message._opn_x_policyid) != "") AND (to_string($message._opn_x_policyid) != "-")) AND has_field("policyid")) AND ((has_field("_opn_x_interface") AND (to_string($message._opn_x_interface) != "") AND (to_string($message._opn_x_interface) != "-")) AND has_field("interface")) AND ((has_field("_opn_x_action") AND (to_string($message._opn_x_action) != "") AND (to_string($message._opn_x_action) != "-")) AND has_field("action")) AND ((has_field("_opn_x_direction") AND (to_string($message._opn_x_direction) != "") AND (to_string($message._opn_x_direction) != "-")) AND has_field("direction"))) AND has_field("_opn_transport_complete")))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_nginx_access"
++rule "opnsense_r4_success_nginx_access"
+ when
+   ((to_string($message._opn_kind) == "nginx_access") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((((has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_httprequest") AND (to_string($message._opn_x_httprequest) != "") AND (to_string($message._opn_x_httprequest) != "-")) AND has_field("httprequest")) AND ((has_field("_opn_x_httpstatus") AND (to_string($message._opn_x_httpstatus) != "") AND (to_string($message._opn_x_httpstatus) != "-")) AND has_field("httpstatus"))) AND has_field("_opn_time_parsed")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_nginx_access"
++rule "opnsense_r4_partial_nginx_access"
+ when
+   ((to_string($message._opn_kind) == "nginx_access") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((((has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_httprequest") AND (to_string($message._opn_x_httprequest) != "") AND (to_string($message._opn_x_httprequest) != "-")) AND has_field("httprequest")) AND ((has_field("_opn_x_httpstatus") AND (to_string($message._opn_x_httpstatus) != "") AND (to_string($message._opn_x_httpstatus) != "-")) AND has_field("httpstatus"))) AND has_field("_opn_time_parsed")))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_nginx_error"
++rule "opnsense_r4_success_nginx_error"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((((has_field("_opn_x_nginxlevel") AND (to_string($message._opn_x_nginxlevel) != "") AND (to_string($message._opn_x_nginxlevel) != "-")) AND has_field("nginxlevel")) AND ((has_field("_opn_x_nginx_error_detail") AND (to_string($message._opn_x_nginx_error_detail) != "") AND (to_string($message._opn_x_nginx_error_detail) != "-")) AND has_field("nginx_error_detail"))) AND has_field("_opn_time_parsed")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_nginx_error"
++rule "opnsense_r4_partial_nginx_error"
+ when
+   ((to_string($message._opn_kind) == "nginx_error") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((((has_field("_opn_x_nginxlevel") AND (to_string($message._opn_x_nginxlevel) != "") AND (to_string($message._opn_x_nginxlevel) != "-")) AND has_field("nginxlevel")) AND ((has_field("_opn_x_nginx_error_detail") AND (to_string($message._opn_x_nginx_error_detail) != "") AND (to_string($message._opn_x_nginx_error_detail) != "-")) AND has_field("nginx_error_detail"))) AND has_field("_opn_time_parsed")))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_fast_alert"
++rule "opnsense_r4_success_fast_alert"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND (((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip")) AND ((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND has_field("signatureid")) AND ((has_field("_opn_x_signaturegid") AND (to_string($message._opn_x_signaturegid) != "") AND (to_string($message._opn_x_signaturegid) != "-")) AND has_field("signaturegid")) AND ((has_field("_opn_x_signaturerev") AND (to_string($message._opn_x_signaturerev) != "") AND (to_string($message._opn_x_signaturerev) != "-")) AND has_field("signaturerev")) AND ((has_field("_opn_x_signature") AND (to_string($message._opn_x_signature) != "") AND (to_string($message._opn_x_signature) != "-")) AND has_field("signature")) AND ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND has_field("ipsseverity")) AND ((has_field("_opn_x_ipproto") AND (to_string($message._opn_x_ipproto) != "") AND (to_string($message._opn_x_ipproto) != "-")) AND has_field("ipproto"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_fast_alert"
++rule "opnsense_r4_partial_fast_alert"
+ when
+   ((to_string($message._opn_kind) == "fast_alert") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip")) AND ((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND has_field("signatureid")) AND ((has_field("_opn_x_signaturegid") AND (to_string($message._opn_x_signaturegid) != "") AND (to_string($message._opn_x_signaturegid) != "-")) AND has_field("signaturegid")) AND ((has_field("_opn_x_signaturerev") AND (to_string($message._opn_x_signaturerev) != "") AND (to_string($message._opn_x_signaturerev) != "-")) AND has_field("signaturerev")) AND ((has_field("_opn_x_signature") AND (to_string($message._opn_x_signature) != "") AND (to_string($message._opn_x_signature) != "-")) AND has_field("signature")) AND ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND has_field("ipsseverity")) AND ((has_field("_opn_x_ipproto") AND (to_string($message._opn_x_ipproto) != "") AND (to_string($message._opn_x_ipproto) != "-")) AND has_field("ipproto"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_suricata_system"
++rule "opnsense_r4_success_suricata_system"
+ when
+   ((to_string($message._opn_kind) == "suricata_system") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND (((has_field("_opn_x_suricata_detail") AND (to_string($message._opn_x_suricata_detail) != "") AND (to_string($message._opn_x_suricata_detail) != "-")) AND has_field("suricata_detail")) AND ((has_field("_opn_x_suricata_level") AND (to_string($message._opn_x_suricata_level) != "") AND (to_string($message._opn_x_suricata_level) != "-")) AND has_field("suricata_level"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_suricata_system"
++rule "opnsense_r4_partial_suricata_system"
+ when
+   ((to_string($message._opn_kind) == "suricata_system") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (((has_field("_opn_x_suricata_detail") AND (to_string($message._opn_x_suricata_detail) != "") AND (to_string($message._opn_x_suricata_detail) != "-")) AND has_field("suricata_detail")) AND ((has_field("_opn_x_suricata_level") AND (to_string($message._opn_x_suricata_level) != "") AND (to_string($message._opn_x_suricata_level) != "-")) AND has_field("suricata_level"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_audit_text"
++rule "opnsense_r4_success_audit_text"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND (has_field("audit_subtype") AND has_field("eventaction")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_audit_text"
++rule "opnsense_r4_partial_audit_text"
+ when
+   ((to_string($message._opn_kind) == "audit_text") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (has_field("audit_subtype") AND has_field("eventaction")))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_eve_json"
++rule "opnsense_r4_success_eve_json"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((((has_field("_opn_x_suricata_event_type") AND (to_string($message._opn_x_suricata_event_type) != "") AND (to_string($message._opn_x_suricata_event_type) != "-")) AND has_field("suricata_event_type")) AND ((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip"))) AND has_field("_opn_time_parsed") AND ((to_string($message.suricata_event_type) != "alert") OR (((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND has_field("signatureid")) AND ((has_field("_opn_x_signature") AND (to_string($message._opn_x_signature) != "") AND (to_string($message._opn_x_signature) != "-")) AND has_field("signature")) AND ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND has_field("ipsseverity"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_eve_json"
++rule "opnsense_r4_partial_eve_json"
+ when
+   ((to_string($message._opn_kind) == "eve_json") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((((has_field("_opn_x_suricata_event_type") AND (to_string($message._opn_x_suricata_event_type) != "") AND (to_string($message._opn_x_suricata_event_type) != "-")) AND has_field("suricata_event_type")) AND ((has_field("_opn_x_srcip") AND (to_string($message._opn_x_srcip) != "") AND (to_string($message._opn_x_srcip) != "-")) AND has_field("srcip")) AND ((has_field("_opn_x_dstip") AND (to_string($message._opn_x_dstip) != "") AND (to_string($message._opn_x_dstip) != "-")) AND has_field("dstip"))) AND has_field("_opn_time_parsed") AND ((to_string($message.suricata_event_type) != "alert") OR (((has_field("_opn_x_signatureid") AND (to_string($message._opn_x_signatureid) != "") AND (to_string($message._opn_x_signatureid) != "-")) AND has_field("signatureid")) AND ((has_field("_opn_x_signature") AND (to_string($message._opn_x_signature) != "") AND (to_string($message._opn_x_signature) != "-")) AND has_field("signature")) AND ((has_field("_opn_x_ipsseverity") AND (to_string($message._opn_x_ipsseverity) != "") AND (to_string($message._opn_x_ipsseverity) != "-")) AND has_field("ipsseverity"))))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_malformed"
++rule "opnsense_r4_malformed"
+ when
+   (has_field("_opn_kind") AND (NOT has_field("_opn_recognized")))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_urlpath_final"
++rule "opnsense_r4_urlpath_final"
+ when
+   has_field("_opn_url_urlpath")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_11"
++rule "opnsense_r4_continue_11"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_configd_action"
++rule "opnsense_r4_success_configd_action"
+ when
+   ((to_string($message._opn_kind) == "configd_action") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_action") AND (to_string($message._opn_x_action) != "") AND (to_string($message._opn_x_action) != "-")) AND (has_field("_opn_x_config_action") AND (to_string($message._opn_x_config_action) != "") AND (to_string($message._opn_x_config_action) != "-")) AND (has_field("_opn_x_adminuser") AND (to_string($message._opn_x_adminuser) != "") AND (to_string($message._opn_x_adminuser) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_configd_action"
++rule "opnsense_r4_partial_configd_action"
+ when
+   ((to_string($message._opn_kind) == "configd_action") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_action") AND (to_string($message._opn_x_action) != "") AND (to_string($message._opn_x_action) != "-")) AND (has_field("_opn_x_config_action") AND (to_string($message._opn_x_config_action) != "") AND (to_string($message._opn_x_config_action) != "-")) AND (has_field("_opn_x_adminuser") AND (to_string($message._opn_x_adminuser) != "") AND (to_string($message._opn_x_adminuser) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_configd_request"
++rule "opnsense_r4_success_configd_request"
+ when
+   ((to_string($message._opn_kind) == "configd_request") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-")) AND (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_configd_request"
++rule "opnsense_r4_partial_configd_request"
+ when
+   ((to_string($message._opn_kind) == "configd_request") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-")) AND (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_configd_result"
++rule "opnsense_r4_success_configd_result"
+ when
+   ((to_string($message._opn_kind) == "configd_result") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-")) AND (has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_configd_result"
++rule "opnsense_r4_partial_configd_result"
+ when
+   ((to_string($message._opn_kind) == "configd_result") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-")) AND (has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_configd_template_start"
++rule "opnsense_r4_success_configd_template_start"
+ when
+   ((to_string($message._opn_kind) == "configd_template_start") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_configd_template_start"
++rule "opnsense_r4_partial_configd_template_start"
+ when
+   ((to_string($message._opn_kind) == "configd_template_start") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_configd_template_file"
++rule "opnsense_r4_success_configd_template_file"
+ when
+   ((to_string($message._opn_kind) == "configd_template_file") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-")) AND (has_field("_opn_x_config_file") AND (to_string($message._opn_x_config_file) != "") AND (to_string($message._opn_x_config_file) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_configd_template_file"
++rule "opnsense_r4_partial_configd_template_file"
+ when
+   ((to_string($message._opn_kind) == "configd_template_file") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_config_template") AND (to_string($message._opn_x_config_template) != "") AND (to_string($message._opn_x_config_template) != "-")) AND (has_field("_opn_x_config_file") AND (to_string($message._opn_x_config_file) != "") AND (to_string($message._opn_x_config_file) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_lighttpd_backend"
++rule "opnsense_r4_success_lighttpd_backend"
+ when
+   ((to_string($message._opn_kind) == "lighttpd_backend") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_system_source_file") AND (to_string($message._opn_x_system_source_file) != "") AND (to_string($message._opn_x_system_source_file) != "-")) AND (has_field("_opn_x_system_source_line") AND (to_string($message._opn_x_system_source_line) != "") AND (to_string($message._opn_x_system_source_line) != "-")) AND (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_lighttpd_backend"
++rule "opnsense_r4_partial_lighttpd_backend"
+ when
+   ((to_string($message._opn_kind) == "lighttpd_backend") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_system_source_file") AND (to_string($message._opn_x_system_source_file) != "") AND (to_string($message._opn_x_system_source_file) != "-")) AND (has_field("_opn_x_system_source_line") AND (to_string($message._opn_x_system_source_line) != "") AND (to_string($message._opn_x_system_source_line) != "-")) AND (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_nginx_certificate"
++rule "opnsense_r4_success_nginx_certificate"
+ when
+   ((to_string($message._opn_kind) == "nginx_certificate") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_nginxserver") AND (to_string($message._opn_x_nginxserver) != "") AND (to_string($message._opn_x_nginxserver) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_nginx_certificate"
++rule "opnsense_r4_partial_nginx_certificate"
+ when
+   ((to_string($message._opn_kind) == "nginx_certificate") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_nginxserver") AND (to_string($message._opn_x_nginxserver) != "") AND (to_string($message._opn_x_nginxserver) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_success_nginx_setup"
++rule "opnsense_r4_success_nginx_setup"
+ when
+   ((to_string($message._opn_kind) == "nginx_setup") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_partial_nginx_setup"
++rule "opnsense_r4_partial_nginx_setup"
+ when
+   ((to_string($message._opn_kind) == "nginx_setup") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT ((has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))))))
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_continue_12"
++rule "opnsense_r4_continue_12"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,4 +1,4 @@
+-rule "opnsense_r3_cleanup"
++rule "opnsense_r4_cleanup"
+ when
+   has_field("opnsense_parser_version")
+ then
+--- before/opnsense
++++ after/opnsense
+@@ -1,313 +1,313 @@
+-pipeline "OPNsense syslog parser r3"
++pipeline "OPNsense syslog parser r4"
+ stage 0 match either
+-  rule "opnsense_r3_initialize";
++  rule "opnsense_r4_initialize";
+ stage 1 match either
+-  rule "opnsense_r3_rfc5424";
+-  rule "opnsense_r3_rfc3164";
+-  rule "opnsense_r3_decoded_program";
+-  rule "opnsense_r3_decoded_source";
+-  rule "opnsense_r3_continue_1";
++  rule "opnsense_r4_rfc5424";
++  rule "opnsense_r4_rfc3164";
++  rule "opnsense_r4_decoded_program";
++  rule "opnsense_r4_decoded_source";
++  rule "opnsense_r4_continue_1";
+ stage 2 match either
+-  rule "opnsense_r3_use_envelope";
+-  rule "opnsense_r3_continue_2";
++  rule "opnsense_r4_use_envelope";
++  rule "opnsense_r4_continue_2";
+ stage 3 match either
+-  rule "opnsense_r3_program_prefix";
+-  rule "opnsense_r3_continue_3";
++  rule "opnsense_r4_program_prefix";
++  rule "opnsense_r4_continue_3";
+ stage 4 match either
+-  rule "opnsense_r3_use_program_prefix";
+-  rule "opnsense_r3_prefix_hostname";
+-  rule "opnsense_r3_continue_4";
++  rule "opnsense_r4_use_program_prefix";
++  rule "opnsense_r4_prefix_hostname";
++  rule "opnsense_r4_continue_4";
+ stage 5 match either
+-  rule "opnsense_r3_classify_filter_csv";
+-  rule "opnsense_r3_classify_eve_json";
+-  rule "opnsense_r3_classify_fast_alert";
+-  rule "opnsense_r3_classify_suricata_system";
+-  rule "opnsense_r3_classify_nginx_access";
+-  rule "opnsense_r3_classify_nginx_error";
+-  rule "opnsense_r3_classify_audit_text";
+-  rule "opnsense_r3_continue_5";
+-  rule "opnsense_r3_classify_configd_action";
+-  rule "opnsense_r3_classify_configd_request";
+-  rule "opnsense_r3_classify_configd_result";
+-  rule "opnsense_r3_classify_configd_template_start";
+-  rule "opnsense_r3_classify_configd_template_file";
+-  rule "opnsense_r3_classify_lighttpd_backend";
+-  rule "opnsense_r3_classify_nginx_certificate";
+-  rule "opnsense_r3_classify_nginx_setup";
++  rule "opnsense_r4_classify_filter_csv";
++  rule "opnsense_r4_classify_eve_json";
++  rule "opnsense_r4_classify_fast_alert";
++  rule "opnsense_r4_classify_suricata_system";
++  rule "opnsense_r4_classify_nginx_access";
++  rule "opnsense_r4_classify_nginx_error";
++  rule "opnsense_r4_classify_audit_text";
++  rule "opnsense_r4_continue_5";
++  rule "opnsense_r4_classify_configd_action";
++  rule "opnsense_r4_classify_configd_request";
++  rule "opnsense_r4_classify_configd_result";
++  rule "opnsense_r4_classify_configd_template_start";
++  rule "opnsense_r4_classify_configd_template_file";
++  rule "opnsense_r4_classify_lighttpd_backend";
++  rule "opnsense_r4_classify_nginx_certificate";
++  rule "opnsense_r4_classify_nginx_setup";
+ stage 6 match either
+-  rule "opnsense_r3_filter_ipv4";
+-  rule "opnsense_r3_filter_ipv6";
+-  rule "opnsense_r3_nginx_access";
+-  rule "opnsense_r3_nginx_error";
+-  rule "opnsense_r3_eve_json";
+-  rule "opnsense_r3_fast_alert";
+-  rule "opnsense_r3_suricata_system";
+-  rule "opnsense_r3_audit_config_change";
+-  rule "opnsense_r3_audit_login_success";
+-  rule "opnsense_r3_audit_auth_success";
+-  rule "opnsense_r3_audit_auth_failure_could_not";
+-  rule "opnsense_r3_audit_auth_failure_backend";
+-  rule "opnsense_r3_audit_auth_failure_webgui";
+-  rule "opnsense_r3_audit_session_timeout";
+-  rule "opnsense_r3_audit_session_expired";
+-  rule "opnsense_r3_audit_access_denied";
+-  rule "opnsense_r3_audit_session_missing";
+-  rule "opnsense_r3_continue_6";
+-  rule "opnsense_r3_configd_action";
+-  rule "opnsense_r3_configd_request";
+-  rule "opnsense_r3_configd_result";
+-  rule "opnsense_r3_configd_template_start";
+-  rule "opnsense_r3_configd_template_file";
+-  rule "opnsense_r3_lighttpd_backend";
+-  rule "opnsense_r3_nginx_certificate";
+-  rule "opnsense_r3_nginx_setup";
++  rule "opnsense_r4_filter_ipv4";
++  rule "opnsense_r4_filter_ipv6";
++  rule "opnsense_r4_nginx_access";
++  rule "opnsense_r4_nginx_error";
++  rule "opnsense_r4_eve_json";
++  rule "opnsense_r4_fast_alert";
++  rule "opnsense_r4_suricata_system";
++  rule "opnsense_r4_audit_config_change";
++  rule "opnsense_r4_audit_login_success";
++  rule "opnsense_r4_audit_auth_success";
++  rule "opnsense_r4_audit_auth_failure_could_not";
++  rule "opnsense_r4_audit_auth_failure_backend";
++  rule "opnsense_r4_audit_auth_failure_webgui";
++  rule "opnsense_r4_audit_session_timeout";
++  rule "opnsense_r4_audit_session_expired";
++  rule "opnsense_r4_audit_access_denied";
++  rule "opnsense_r4_audit_session_missing";
++  rule "opnsense_r4_continue_6";
++  rule "opnsense_r4_configd_action";
++  rule "opnsense_r4_configd_request";
++  rule "opnsense_r4_configd_result";
++  rule "opnsense_r4_configd_template_start";
++  rule "opnsense_r4_configd_template_file";
++  rule "opnsense_r4_lighttpd_backend";
++  rule "opnsense_r4_nginx_certificate";
++  rule "opnsense_r4_nginx_setup";
+ stage 7 match either
+-  rule "opnsense_r3_eve_schema_recognized";
+-  rule "opnsense_r3_tcp_minimum";
+-  rule "opnsense_r3_tcp_complete";
+-  rule "opnsense_r3_udp";
+-  rule "opnsense_r3_generic_payload";
+-  rule "opnsense_r3_icmp_raw";
+-  rule "opnsense_r3_fast_src_bracket";
+-  rule "opnsense_r3_fast_src_plain";
+-  rule "opnsense_r3_fast_src_noport";
+-  rule "opnsense_r3_fast_dst_bracket";
+-  rule "opnsense_r3_fast_dst_plain";
+-  rule "opnsense_r3_fast_dst_noport";
+-  rule "opnsense_r3_fast_icmp_src";
+-  rule "opnsense_r3_fast_icmp_src_bracket";
+-  rule "opnsense_r3_fast_icmp_src_v4_no_type";
+-  rule "opnsense_r3_fast_icmp_dst";
+-  rule "opnsense_r3_fast_icmp_dst_bracket";
+-  rule "opnsense_r3_fast_icmp_dst_v4_no_type";
+-  rule "opnsense_r3_audit_actor";
+-  rule "opnsense_r3_request";
+-  rule "opnsense_r3_error_clientip";
+-  rule "opnsense_r3_error_nginxserver";
+-  rule "opnsense_r3_error_httprequest";
+-  rule "opnsense_r3_error_upstream";
+-  rule "opnsense_r3_error_httphost";
+-  rule "opnsense_r3_error_httpreferer";
+-  rule "opnsense_r3_continue_7";
++  rule "opnsense_r4_eve_schema_recognized";
++  rule "opnsense_r4_tcp_minimum";
++  rule "opnsense_r4_tcp_complete";
++  rule "opnsense_r4_udp";
++  rule "opnsense_r4_generic_payload";
++  rule "opnsense_r4_icmp_raw";
++  rule "opnsense_r4_fast_src_bracket";
++  rule "opnsense_r4_fast_src_plain";
++  rule "opnsense_r4_fast_src_noport";
++  rule "opnsense_r4_fast_dst_bracket";
++  rule "opnsense_r4_fast_dst_plain";
++  rule "opnsense_r4_fast_dst_noport";
++  rule "opnsense_r4_fast_icmp_src";
++  rule "opnsense_r4_fast_icmp_src_bracket";
++  rule "opnsense_r4_fast_icmp_src_v4_no_type";
++  rule "opnsense_r4_fast_icmp_dst";
++  rule "opnsense_r4_fast_icmp_dst_bracket";
++  rule "opnsense_r4_fast_icmp_dst_v4_no_type";
++  rule "opnsense_r4_audit_actor";
++  rule "opnsense_r4_request";
++  rule "opnsense_r4_error_clientip";
++  rule "opnsense_r4_error_nginxserver";
++  rule "opnsense_r4_error_httprequest";
++  rule "opnsense_r4_error_upstream";
++  rule "opnsense_r4_error_httphost";
++  rule "opnsense_r4_error_httpreferer";
++  rule "opnsense_r4_continue_7";
+ stage 8 match either
+-  rule "opnsense_r3_error_request";
+-  rule "opnsense_r3_tcp_sequence_range";
+-  rule "opnsense_r3_continue_8";
++  rule "opnsense_r4_error_request";
++  rule "opnsense_r4_tcp_sequence_range";
++  rule "opnsense_r4_continue_8";
+ stage 9 match either
+-  rule "opnsense_r3_ip_srcip";
+-  rule "opnsense_r3_bad_ip_srcip";
+-  rule "opnsense_r3_ip_dstip";
+-  rule "opnsense_r3_bad_ip_dstip";
+-  rule "opnsense_r3_number_srcport";
+-  rule "opnsense_r3_bad_number_srcport";
+-  rule "opnsense_r3_number_dstport";
+-  rule "opnsense_r3_bad_number_dstport";
+-  rule "opnsense_r3_number_proto";
+-  rule "opnsense_r3_bad_number_proto";
+-  rule "opnsense_r3_string_ipproto";
+-  rule "opnsense_r3_string_action";
+-  rule "opnsense_r3_string_policyid";
+-  rule "opnsense_r3_string_policyuuid";
+-  rule "opnsense_r3_string_subruleid";
+-  rule "opnsense_r3_string_anchor";
+-  rule "opnsense_r3_string_interface";
+-  rule "opnsense_r3_string_reason";
+-  rule "opnsense_r3_string_direction";
+-  rule "opnsense_r3_number_ipversion";
+-  rule "opnsense_r3_bad_number_ipversion";
+-  rule "opnsense_r3_number_packetlength";
+-  rule "opnsense_r3_bad_number_packetlength";
+-  rule "opnsense_r3_number_datalength";
+-  rule "opnsense_r3_bad_number_datalength";
+-  rule "opnsense_r3_number_ttl";
+-  rule "opnsense_r3_bad_number_ttl";
+-  rule "opnsense_r3_number_hoplimit";
+-  rule "opnsense_r3_bad_number_hoplimit";
+-  rule "opnsense_r3_string_ipflags";
+-  rule "opnsense_r3_string_tcpflags";
+-  rule "opnsense_r3_number_tcpseq";
+-  rule "opnsense_r3_bad_number_tcpseq";
+-  rule "opnsense_r3_number_tcpack";
+-  rule "opnsense_r3_bad_number_tcpack";
+-  rule "opnsense_r3_number_tcpwindow";
+-  rule "opnsense_r3_bad_number_tcpwindow";
+-  rule "opnsense_r3_number_tcpurg";
+-  rule "opnsense_r3_bad_number_tcpurg";
+-  rule "opnsense_r3_string_tcpoptions";
+-  rule "opnsense_r3_string_icmp_detail";
+-  rule "opnsense_r3_string_filter_tail";
+-  rule "opnsense_r3_ip_clientip";
+-  rule "opnsense_r3_bad_ip_clientip";
+-  rule "opnsense_r3_string_httpmethod";
+-  rule "opnsense_r3_string_httprequest";
+-  rule "opnsense_r3_string_url";
+-  rule "opnsense_r3_string_httpversion";
+-  rule "opnsense_r3_number_httpstatus";
+-  rule "opnsense_r3_bad_number_httpstatus";
+-  rule "opnsense_r3_number_httpresponsebyte";
+-  rule "opnsense_r3_bad_number_httpresponsebyte";
+-  rule "opnsense_r3_string_httpreferer";
+-  rule "opnsense_r3_string_httpuseragent";
+-  rule "opnsense_r3_string_nginx_extra";
+-  rule "opnsense_r3_string_nginxlevel";
+-  rule "opnsense_r3_number_nginxpid";
+-  rule "opnsense_r3_bad_number_nginxpid";
+-  rule "opnsense_r3_number_nginxthread";
+-  rule "opnsense_r3_bad_number_nginxthread";
+-  rule "opnsense_r3_string_nginxconnectionid";
+-  rule "opnsense_r3_string_nginxserver";
+-  rule "opnsense_r3_string_httphost";
+-  rule "opnsense_r3_string_upstream";
+-  rule "opnsense_r3_string_nginx_error_detail";
+-  rule "opnsense_r3_string_flowid";
+-  rule "opnsense_r3_string_communityid";
+-  rule "opnsense_r3_number_signatureid";
+-  rule "opnsense_r3_bad_number_signatureid";
+-  rule "opnsense_r3_number_signaturegid";
+-  rule "opnsense_r3_bad_number_signaturegid";
+-  rule "opnsense_r3_number_signaturerev";
+-  rule "opnsense_r3_bad_number_signaturerev";
+-  rule "opnsense_r3_string_signature";
+-  rule "opnsense_r3_string_category";
+-  rule "opnsense_r3_number_ipsseverity";
+-  rule "opnsense_r3_bad_number_ipsseverity";
+-  rule "opnsense_r3_string_app_proto";
+-  rule "opnsense_r3_string_ipsdirection";
+-  rule "opnsense_r3_ip_flow_srcip";
+-  rule "opnsense_r3_bad_ip_flow_srcip";
+-  rule "opnsense_r3_ip_flow_dstip";
+-  rule "opnsense_r3_bad_ip_flow_dstip";
+-  rule "opnsense_r3_number_flow_srcport";
+-  rule "opnsense_r3_bad_number_flow_srcport";
+-  rule "opnsense_r3_number_flow_dstport";
+-  rule "opnsense_r3_bad_number_flow_dstport";
+-  rule "opnsense_r3_number_flow_bytes_toserver";
+-  rule "opnsense_r3_bad_number_flow_bytes_toserver";
+-  rule "opnsense_r3_number_flow_bytes_toclient";
+-  rule "opnsense_r3_bad_number_flow_bytes_toclient";
+-  rule "opnsense_r3_number_flow_pkts_toserver";
+-  rule "opnsense_r3_bad_number_flow_pkts_toserver";
+-  rule "opnsense_r3_number_flow_pkts_toclient";
+-  rule "opnsense_r3_bad_number_flow_pkts_toclient";
+-  rule "opnsense_r3_string_suricata_event_type";
+-  rule "opnsense_r3_string_adminuser";
+-  rule "opnsense_r3_string_authresult";
+-  rule "opnsense_r3_string_authservice";
+-  rule "opnsense_r3_string_configbackup";
+-  rule "opnsense_r3_string_configactor";
+-  rule "opnsense_r3_string_audit_detail";
+-  rule "opnsense_r3_string_audit_actor_raw";
+-  rule "opnsense_r3_string_authbackend";
+-  rule "opnsense_r3_number_icmptype";
+-  rule "opnsense_r3_bad_number_icmptype";
+-  rule "opnsense_r3_number_icmpcode";
+-  rule "opnsense_r3_bad_number_icmpcode";
+-  rule "opnsense_r3_string_txid";
+-  rule "opnsense_r3_string_tls_sni";
+-  rule "opnsense_r3_string_tls_subject";
+-  rule "opnsense_r3_string_tls_issuer";
+-  rule "opnsense_r3_string_tls_version";
+-  rule "opnsense_r3_string_tls_fingerprint";
+-  rule "opnsense_r3_string_eventtime_raw";
+-  rule "opnsense_r3_string_audit_subtype";
+-  rule "opnsense_r3_string_suricata_action_raw";
+-  rule "opnsense_r3_string_tos";
+-  rule "opnsense_r3_string_ecn";
+-  rule "opnsense_r3_number_ipid";
+-  rule "opnsense_r3_bad_number_ipid";
+-  rule "opnsense_r3_number_ipoffset";
+-  rule "opnsense_r3_bad_number_ipoffset";
+-  rule "opnsense_r3_string_ipclass";
+-  rule "opnsense_r3_string_ipflow";
+-  rule "opnsense_r3_number_tcpseqend";
+-  rule "opnsense_r3_bad_number_tcpseqend";
+-  rule "opnsense_r3_string_httpident";
+-  rule "opnsense_r3_string_httpuser";
+-  rule "opnsense_r3_number_suricata_pid";
+-  rule "opnsense_r3_bad_number_suricata_pid";
+-  rule "opnsense_r3_string_suricata_level";
+-  rule "opnsense_r3_string_suricata_detail";
+-  rule "opnsense_r3_string_tls_ja3";
+-  rule "opnsense_r3_string_tls_ja3s";
+-  rule "opnsense_r3_number_suricata_http_length";
+-  rule "opnsense_r3_bad_number_suricata_http_length";
+-  rule "opnsense_r3_number_httpserverport";
+-  rule "opnsense_r3_bad_number_httpserverport";
+-  rule "opnsense_r3_bad_tcp_payload";
+-  rule "opnsense_r3_bad_tcp_message";
+-  rule "opnsense_r3_date_eventtime_raw";
+-  rule "opnsense_r3_date_eventtime_raw_fraction";
+-  rule "opnsense_r3_date_flow_start";
+-  rule "opnsense_r3_date_flow_start_fraction";
+-  rule "opnsense_r3_date_flow_end";
+-  rule "opnsense_r3_date_flow_end_fraction";
+-  rule "opnsense_r3_date_nginx_access";
+-  rule "opnsense_r3_date_nginx_error";
+-  rule "opnsense_r3_continue_9";
+-  rule "opnsense_r3_string_nginx_request_time_raw";
+-  rule "opnsense_r3_string_nginx_upstream_status_raw";
+-  rule "opnsense_r3_string_nginx_upstream_time_raw";
+-  rule "opnsense_r3_string_nginx_upstream_length_raw";
+-  rule "opnsense_r3_string_nginx_cache_status";
+-  rule "opnsense_r3_string_system_detail";
+-  rule "opnsense_r3_string_config_action";
+-  rule "opnsense_r3_string_request_id";
+-  rule "opnsense_r3_string_config_arguments";
+-  rule "opnsense_r3_string_result";
+-  rule "opnsense_r3_string_config_template";
+-  rule "opnsense_r3_string_config_file";
+-  rule "opnsense_r3_string_system_source_file";
+-  rule "opnsense_r3_number_system_source_line";
++  rule "opnsense_r4_ip_srcip";
++  rule "opnsense_r4_bad_ip_srcip";
++  rule "opnsense_r4_ip_dstip";
++  rule "opnsense_r4_bad_ip_dstip";
++  rule "opnsense_r4_number_srcport";
++  rule "opnsense_r4_bad_number_srcport";
++  rule "opnsense_r4_number_dstport";
++  rule "opnsense_r4_bad_number_dstport";
++  rule "opnsense_r4_number_proto";
++  rule "opnsense_r4_bad_number_proto";
++  rule "opnsense_r4_string_ipproto";
++  rule "opnsense_r4_string_action";
++  rule "opnsense_r4_string_policyid";
++  rule "opnsense_r4_string_policyuuid";
++  rule "opnsense_r4_string_subruleid";
++  rule "opnsense_r4_string_anchor";
++  rule "opnsense_r4_string_interface";
++  rule "opnsense_r4_string_reason";
++  rule "opnsense_r4_string_direction";
++  rule "opnsense_r4_number_ipversion";
++  rule "opnsense_r4_bad_number_ipversion";
++  rule "opnsense_r4_number_packetlength";
++  rule "opnsense_r4_bad_number_packetlength";
++  rule "opnsense_r4_number_datalength";
++  rule "opnsense_r4_bad_number_datalength";
++  rule "opnsense_r4_number_ttl";
++  rule "opnsense_r4_bad_number_ttl";
++  rule "opnsense_r4_number_hoplimit";
++  rule "opnsense_r4_bad_number_hoplimit";
++  rule "opnsense_r4_string_ipflags";
++  rule "opnsense_r4_string_tcpflags";
++  rule "opnsense_r4_number_tcpseq";
++  rule "opnsense_r4_bad_number_tcpseq";
++  rule "opnsense_r4_number_tcpack";
++  rule "opnsense_r4_bad_number_tcpack";
++  rule "opnsense_r4_number_tcpwindow";
++  rule "opnsense_r4_bad_number_tcpwindow";
++  rule "opnsense_r4_number_tcpurg";
++  rule "opnsense_r4_bad_number_tcpurg";
++  rule "opnsense_r4_string_tcpoptions";
++  rule "opnsense_r4_string_icmp_detail";
++  rule "opnsense_r4_string_filter_tail";
++  rule "opnsense_r4_ip_clientip";
++  rule "opnsense_r4_bad_ip_clientip";
++  rule "opnsense_r4_string_httpmethod";
++  rule "opnsense_r4_string_httprequest";
++  rule "opnsense_r4_string_url";
++  rule "opnsense_r4_string_httpversion";
++  rule "opnsense_r4_number_httpstatus";
++  rule "opnsense_r4_bad_number_httpstatus";
++  rule "opnsense_r4_number_httpresponsebyte";
++  rule "opnsense_r4_bad_number_httpresponsebyte";
++  rule "opnsense_r4_string_httpreferer";
++  rule "opnsense_r4_string_httpuseragent";
++  rule "opnsense_r4_string_nginx_extra";
++  rule "opnsense_r4_string_nginxlevel";
++  rule "opnsense_r4_number_nginxpid";
++  rule "opnsense_r4_bad_number_nginxpid";
++  rule "opnsense_r4_number_nginxthread";
++  rule "opnsense_r4_bad_number_nginxthread";
++  rule "opnsense_r4_string_nginxconnectionid";
++  rule "opnsense_r4_string_nginxserver";
++  rule "opnsense_r4_string_httphost";
++  rule "opnsense_r4_string_upstream";
++  rule "opnsense_r4_string_nginx_error_detail";
++  rule "opnsense_r4_string_flowid";
++  rule "opnsense_r4_string_communityid";
++  rule "opnsense_r4_number_signatureid";
++  rule "opnsense_r4_bad_number_signatureid";
++  rule "opnsense_r4_number_signaturegid";
++  rule "opnsense_r4_bad_number_signaturegid";
++  rule "opnsense_r4_number_signaturerev";
++  rule "opnsense_r4_bad_number_signaturerev";
++  rule "opnsense_r4_string_signature";
++  rule "opnsense_r4_string_category";
++  rule "opnsense_r4_number_ipsseverity";
++  rule "opnsense_r4_bad_number_ipsseverity";
++  rule "opnsense_r4_string_app_proto";
++  rule "opnsense_r4_string_ipsdirection";
++  rule "opnsense_r4_ip_flow_srcip";
++  rule "opnsense_r4_bad_ip_flow_srcip";
++  rule "opnsense_r4_ip_flow_dstip";
++  rule "opnsense_r4_bad_ip_flow_dstip";
++  rule "opnsense_r4_number_flow_srcport";
++  rule "opnsense_r4_bad_number_flow_srcport";
++  rule "opnsense_r4_number_flow_dstport";
++  rule "opnsense_r4_bad_number_flow_dstport";
++  rule "opnsense_r4_number_flow_bytes_toserver";
++  rule "opnsense_r4_bad_number_flow_bytes_toserver";
++  rule "opnsense_r4_number_flow_bytes_toclient";
++  rule "opnsense_r4_bad_number_flow_bytes_toclient";
++  rule "opnsense_r4_number_flow_pkts_toserver";
++  rule "opnsense_r4_bad_number_flow_pkts_toserver";
++  rule "opnsense_r4_number_flow_pkts_toclient";
++  rule "opnsense_r4_bad_number_flow_pkts_toclient";
++  rule "opnsense_r4_string_suricata_event_type";
++  rule "opnsense_r4_string_adminuser";
++  rule "opnsense_r4_string_authresult";
++  rule "opnsense_r4_string_authservice";
++  rule "opnsense_r4_string_configbackup";
++  rule "opnsense_r4_string_configactor";
++  rule "opnsense_r4_string_audit_detail";
++  rule "opnsense_r4_string_audit_actor_raw";
++  rule "opnsense_r4_string_authbackend";
++  rule "opnsense_r4_number_icmptype";
++  rule "opnsense_r4_bad_number_icmptype";
++  rule "opnsense_r4_number_icmpcode";
++  rule "opnsense_r4_bad_number_icmpcode";
++  rule "opnsense_r4_string_txid";
++  rule "opnsense_r4_string_tls_sni";
++  rule "opnsense_r4_string_tls_subject";
++  rule "opnsense_r4_string_tls_issuer";
++  rule "opnsense_r4_string_tls_version";
++  rule "opnsense_r4_string_tls_fingerprint";
++  rule "opnsense_r4_string_eventtime_raw";
++  rule "opnsense_r4_string_audit_subtype";
++  rule "opnsense_r4_string_suricata_action_raw";
++  rule "opnsense_r4_string_tos";
++  rule "opnsense_r4_string_ecn";
++  rule "opnsense_r4_number_ipid";
++  rule "opnsense_r4_bad_number_ipid";
++  rule "opnsense_r4_number_ipoffset";
++  rule "opnsense_r4_bad_number_ipoffset";
++  rule "opnsense_r4_string_ipclass";
++  rule "opnsense_r4_string_ipflow";
++  rule "opnsense_r4_number_tcpseqend";
++  rule "opnsense_r4_bad_number_tcpseqend";
++  rule "opnsense_r4_string_httpident";
++  rule "opnsense_r4_string_httpuser";
++  rule "opnsense_r4_number_suricata_pid";
++  rule "opnsense_r4_bad_number_suricata_pid";
++  rule "opnsense_r4_string_suricata_level";
++  rule "opnsense_r4_string_suricata_detail";
++  rule "opnsense_r4_string_tls_ja3";
++  rule "opnsense_r4_string_tls_ja3s";
++  rule "opnsense_r4_number_suricata_http_length";
++  rule "opnsense_r4_bad_number_suricata_http_length";
++  rule "opnsense_r4_number_httpserverport";
++  rule "opnsense_r4_bad_number_httpserverport";
++  rule "opnsense_r4_bad_tcp_payload";
++  rule "opnsense_r4_bad_tcp_message";
++  rule "opnsense_r4_date_eventtime_raw";
++  rule "opnsense_r4_date_eventtime_raw_fraction";
++  rule "opnsense_r4_date_flow_start";
++  rule "opnsense_r4_date_flow_start_fraction";
++  rule "opnsense_r4_date_flow_end";
++  rule "opnsense_r4_date_flow_end_fraction";
++  rule "opnsense_r4_date_nginx_access";
++  rule "opnsense_r4_date_nginx_error";
++  rule "opnsense_r4_continue_9";
++  rule "opnsense_r4_string_nginx_request_time_raw";
++  rule "opnsense_r4_string_nginx_upstream_status_raw";
++  rule "opnsense_r4_string_nginx_upstream_time_raw";
++  rule "opnsense_r4_string_nginx_upstream_length_raw";
++  rule "opnsense_r4_string_nginx_cache_status";
++  rule "opnsense_r4_string_system_detail";
++  rule "opnsense_r4_string_config_action";
++  rule "opnsense_r4_string_request_id";
++  rule "opnsense_r4_string_config_arguments";
++  rule "opnsense_r4_string_result";
++  rule "opnsense_r4_string_config_template";
++  rule "opnsense_r4_string_config_file";
++  rule "opnsense_r4_string_system_source_file";
++  rule "opnsense_r4_number_system_source_line";
+ stage 10 match either
+-  rule "opnsense_r3_web_client_source";
+-  rule "opnsense_r3_urlpath";
+-  rule "opnsense_r3_fast_action_Drop";
+-  rule "opnsense_r3_fast_action_Reject";
+-  rule "opnsense_r3_fast_action_wDrop";
+-  rule "opnsense_r3_fast_action_wReject";
+-  rule "opnsense_r3_eve_alert_kind";
+-  rule "opnsense_r3_eve_flow_kind";
+-  rule "opnsense_r3_eve_other_kind";
+-  rule "opnsense_r3_header_timestamp";
+-  rule "opnsense_r3_header_timestamp_fraction";
+-  rule "opnsense_r3_bad_date_flow_start";
+-  rule "opnsense_r3_bad_date_flow_end";
+-  rule "opnsense_r3_continue_10";
++  rule "opnsense_r4_web_client_source";
++  rule "opnsense_r4_urlpath";
++  rule "opnsense_r4_fast_action_Drop";
++  rule "opnsense_r4_fast_action_Reject";
++  rule "opnsense_r4_fast_action_wDrop";
++  rule "opnsense_r4_fast_action_wReject";
++  rule "opnsense_r4_eve_alert_kind";
++  rule "opnsense_r4_eve_flow_kind";
++  rule "opnsense_r4_eve_other_kind";
++  rule "opnsense_r4_header_timestamp";
++  rule "opnsense_r4_header_timestamp_fraction";
++  rule "opnsense_r4_bad_date_flow_start";
++  rule "opnsense_r4_bad_date_flow_end";
++  rule "opnsense_r4_continue_10";
+ stage 11 match either
+-  rule "opnsense_r3_success_filter_csv";
+-  rule "opnsense_r3_partial_filter_csv";
+-  rule "opnsense_r3_success_nginx_access";
+-  rule "opnsense_r3_partial_nginx_access";
+-  rule "opnsense_r3_success_nginx_error";
+-  rule "opnsense_r3_partial_nginx_error";
+-  rule "opnsense_r3_success_fast_alert";
+-  rule "opnsense_r3_partial_fast_alert";
+-  rule "opnsense_r3_success_suricata_system";
+-  rule "opnsense_r3_partial_suricata_system";
+-  rule "opnsense_r3_success_audit_text";
+-  rule "opnsense_r3_partial_audit_text";
+-  rule "opnsense_r3_success_eve_json";
+-  rule "opnsense_r3_partial_eve_json";
+-  rule "opnsense_r3_malformed";
+-  rule "opnsense_r3_urlpath_final";
+-  rule "opnsense_r3_continue_11";
+-  rule "opnsense_r3_success_configd_action";
+-  rule "opnsense_r3_partial_configd_action";
+-  rule "opnsense_r3_success_configd_request";
+-  rule "opnsense_r3_partial_configd_request";
+-  rule "opnsense_r3_success_configd_result";
+-  rule "opnsense_r3_partial_configd_result";
+-  rule "opnsense_r3_success_configd_template_start";
+-  rule "opnsense_r3_partial_configd_template_start";
+-  rule "opnsense_r3_success_configd_template_file";
+-  rule "opnsense_r3_partial_configd_template_file";
+-  rule "opnsense_r3_success_lighttpd_backend";
+-  rule "opnsense_r3_partial_lighttpd_backend";
+-  rule "opnsense_r3_success_nginx_certificate";
+-  rule "opnsense_r3_partial_nginx_certificate";
+-  rule "opnsense_r3_success_nginx_setup";
+-  rule "opnsense_r3_partial_nginx_setup";
++  rule "opnsense_r4_success_filter_csv";
++  rule "opnsense_r4_partial_filter_csv";
++  rule "opnsense_r4_success_nginx_access";
++  rule "opnsense_r4_partial_nginx_access";
++  rule "opnsense_r4_success_nginx_error";
++  rule "opnsense_r4_partial_nginx_error";
++  rule "opnsense_r4_success_fast_alert";
++  rule "opnsense_r4_partial_fast_alert";
++  rule "opnsense_r4_success_suricata_system";
++  rule "opnsense_r4_partial_suricata_system";
++  rule "opnsense_r4_success_audit_text";
++  rule "opnsense_r4_partial_audit_text";
++  rule "opnsense_r4_success_eve_json";
++  rule "opnsense_r4_partial_eve_json";
++  rule "opnsense_r4_malformed";
++  rule "opnsense_r4_urlpath_final";
++  rule "opnsense_r4_continue_11";
++  rule "opnsense_r4_success_configd_action";
++  rule "opnsense_r4_partial_configd_action";
++  rule "opnsense_r4_success_configd_request";
++  rule "opnsense_r4_partial_configd_request";
++  rule "opnsense_r4_success_configd_result";
++  rule "opnsense_r4_partial_configd_result";
++  rule "opnsense_r4_success_configd_template_start";
++  rule "opnsense_r4_partial_configd_template_start";
++  rule "opnsense_r4_success_configd_template_file";
++  rule "opnsense_r4_partial_configd_template_file";
++  rule "opnsense_r4_success_lighttpd_backend";
++  rule "opnsense_r4_partial_lighttpd_backend";
++  rule "opnsense_r4_success_nginx_certificate";
++  rule "opnsense_r4_partial_nginx_certificate";
++  rule "opnsense_r4_success_nginx_setup";
++  rule "opnsense_r4_partial_nginx_setup";
+ stage 12 match either
+-  rule "opnsense_r3_continue_12";
+-  rule "opnsense_r3_cleanup";
++  rule "opnsense_r4_continue_12";
++  rule "opnsense_r4_cleanup";
+ end

@@ -1,0 +1,6 @@
+rule "opnsense_r4_success_nginx_setup"
+when
+  ((to_string($message._opn_kind) == "nginx_setup") AND has_field("_opn_recognized") AND (NOT has_field("_opn_validation_failed")) AND ((has_field("_opn_x_result") AND (to_string($message._opn_x_result) != "") AND (to_string($message._opn_x_result) != "-"))))
+then
+  set_field("opnsense_parse_status", "parsed");
+end

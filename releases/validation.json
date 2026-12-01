@@ -1,0 +1,40 @@
+{
+  "packs": [
+    {
+      "pack": "opnsense",
+      "source_pack_id": "e7813386-07a5-5e48-9ef3-00c9070ad64e",
+      "source_revision": 3,
+      "new_pack_id": "e7813386-07a5-5e48-9ef3-00c9070ad64e",
+      "new_revision": 4,
+      "changed_ip_rules": [
+        {
+          "rule": "opnsense_r3_ip_srcip",
+          "assignments": 1
+        },
+        {
+          "rule": "opnsense_r3_ip_dstip",
+          "assignments": 1
+        },
+        {
+          "rule": "opnsense_r3_ip_clientip",
+          "assignments": 1
+        },
+        {
+          "rule": "opnsense_r3_ip_flow_srcip",
+          "assignments": 1
+        },
+        {
+          "rule": "opnsense_r3_ip_flow_dstip",
+          "assignments": 1
+        }
+      ],
+      "rules": 298,
+      "structural_checks": "passed",
+      "sha256": "46bac099e8cc4d2bf0d8642109432432d40e7bc683038e76e5ffae71dfae4047"
+    }
+  ],
+  "limitations": [
+    "No Graylog server import, function registry, runtime, or indexing execution performed.",
+    "Parser version fields intentionally retained; identify fix using new pipeline names."
+  ]
+}

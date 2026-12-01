@@ -1,0 +1,14 @@
+rule "opnsense_r4_audit_access_denied"
+when
+  ((to_string($message._opn_kind) == "audit_text") AND ((regex("^uri (.*?) not accessible for user (\\S+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^uri (.*?) not accessible for user (\\S+)$", value: to_string($message._opn_body), group_names: ["url", "adminuser"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("audit_subtype", "access_denied");
+  set_field("logtype", "admin_audit");
+  set_field("eventaction", "access_denied");
+  set_field("audit_detail", to_string($message._opn_body));
+  set_field("authservice", "WebGui");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

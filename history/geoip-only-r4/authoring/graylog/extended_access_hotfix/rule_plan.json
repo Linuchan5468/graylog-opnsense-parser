@@ -1,0 +1,149 @@
+{
+  "title": "opnsense_r2_nginx_access",
+  "stage": 6,
+  "when": {
+    "op": "and",
+    "args": [
+      {
+        "op": "eq",
+        "args": [
+          {
+            "call": "to_string",
+            "args": [
+              {
+                "field": "_opn_kind"
+              }
+            ],
+            "kwargs": {}
+          },
+          "nginx_access"
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "get": [
+              {
+                "call": "regex",
+                "args": [
+                  "^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] \"((?:\\\\.|[^\"\\\\])*+)\" ([0-9]{3}) ([0-9]+|-) \"((?:\\\\.|[^\"\\\\])*+)\" \"((?:\\\\.|[^\"\\\\])*+)\"(?: \"((?:\\\\.|[^\"\\\\])*+)\")?(?: \"(?:\\\\.|[^\"\\\\])*+\" sn=\"(?:\\\\.|[^\"\\\\])*+\" rt=[^ ]+ ua=\"(?:\\\\.|[^\"\\\\])*+\" us=\"(?:\\\\.|[^\"\\\\])*+\" ut=\"(?:\\\\.|[^\"\\\\])*+\" ul=\"(?:\\\\.|[^\"\\\\])*+\" cs=[^ ]+)?$",
+                  {
+                    "call": "to_string",
+                    "args": [
+                      {
+                        "field": "_opn_body"
+                      }
+                    ],
+                    "kwargs": {}
+                  }
+                ],
+                "kwargs": {}
+              },
+              "matches"
+            ]
+          },
+          true
+        ]
+      }
+    ]
+  },
+  "actions": [
+    {
+      "let": "r",
+      "value": {
+        "call": "regex",
+        "args": [],
+        "kwargs": {
+          "pattern": "^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] \"((?:\\\\.|[^\"\\\\])*+)\" ([0-9]{3}) ([0-9]+|-) \"((?:\\\\.|[^\"\\\\])*+)\" \"((?:\\\\.|[^\"\\\\])*+)\"(?: \"((?:\\\\.|[^\"\\\\])*+)\")?(?: \"(?:\\\\.|[^\"\\\\])*+\" sn=\"(?:\\\\.|[^\"\\\\])*+\" rt=[^ ]+ ua=\"(?:\\\\.|[^\"\\\\])*+\" us=\"(?:\\\\.|[^\"\\\\])*+\" ut=\"(?:\\\\.|[^\"\\\\])*+\" ul=\"(?:\\\\.|[^\"\\\\])*+\" cs=[^ ]+)?$",
+          "value": {
+            "call": "to_string",
+            "args": [
+              {
+                "field": "_opn_body"
+              }
+            ],
+            "kwargs": {}
+          },
+          "group_names": [
+            "clientip",
+            "httpident",
+            "httpuser",
+            "nginx_access_time",
+            "httprequest",
+            "httpstatus",
+            "httpresponsebyte",
+            "httpreferer",
+            "httpuseragent",
+            "nginx_extra"
+          ]
+        }
+      }
+    },
+    {
+      "call": "set_fields",
+      "args": [],
+      "kwargs": {
+        "fields": {
+          "var": "r"
+        },
+        "prefix": "_opn_x_"
+      }
+    },
+    {
+      "call": "set_field",
+      "args": [
+        "_opn_recognized",
+        true
+      ],
+      "kwargs": {}
+    },
+    {
+      "call": "set_field",
+      "args": [
+        "opnsense_parse_status",
+        "partial"
+      ],
+      "kwargs": {}
+    },
+    {
+      "let": "e",
+      "value": {
+        "call": "regex",
+        "args": [],
+        "kwargs": {
+          "pattern": " \"((?:\\\\.|[^\"\\\\])*+)\" sn=\"((?:\\\\.|[^\"\\\\])*+)\" rt=([^ ]+) ua=\"((?:\\\\.|[^\"\\\\])*+)\" us=\"((?:\\\\.|[^\"\\\\])*+)\" ut=\"((?:\\\\.|[^\"\\\\])*+)\" ul=\"((?:\\\\.|[^\"\\\\])*+)\" cs=([^ ]+)$",
+          "value": {
+            "call": "to_string",
+            "args": [
+              {
+                "field": "_opn_body"
+              }
+            ],
+            "kwargs": {}
+          },
+          "group_names": [
+            "httphost",
+            "nginxserver",
+            "nginx_request_time_raw",
+            "upstream",
+            "nginx_upstream_status_raw",
+            "nginx_upstream_time_raw",
+            "nginx_upstream_length_raw",
+            "nginx_cache_status"
+          ]
+        }
+      }
+    },
+    {
+      "call": "set_fields",
+      "args": [],
+      "kwargs": {
+        "fields": {
+          "var": "e"
+        }
+      }
+    }
+  ],
+  "source": "rule \"opnsense_r2_nginx_access\"\nwhen\n  ((to_string($message._opn_kind) == \"nginx_access\") AND ((regex(\"^(\\\\S+) (\\\\S+) (\\\\S+) \\\\[([^\\\\]]+)\\\\] \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\" ([0-9]{3}) ([0-9]+|-) \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\" \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\"(?: \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\")?$\", to_string($message._opn_body))).matches == true))\nthen\n  let r = regex(pattern: \"^(\\\\S+) (\\\\S+) (\\\\S+) \\\\[([^\\\\]]+)\\\\] \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\" ([0-9]{3}) ([0-9]+|-) \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\" \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\"(?: \\\"((?:\\\\\\\\.|[^\\\"\\\\\\\\])*+)\\\")?$\", value: to_string($message._opn_body), group_names: [\"clientip\", \"httpident\", \"httpuser\", \"nginx_access_time\", \"httprequest\", \"httpstatus\", \"httpresponsebyte\", \"httpreferer\", \"httpuseragent\", \"nginx_extra\"]);\n  set_fields(fields: r, prefix: \"_opn_x_\");\n  set_field(\"_opn_recognized\", true);\n  set_field(\"opnsense_parse_status\", \"partial\");\nend\n"
+}

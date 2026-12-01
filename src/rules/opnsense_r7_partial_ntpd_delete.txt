@@ -1,0 +1,7 @@
+rule "opnsense_r7_partial_ntpd_delete"
+when
+  ((to_string($message._opn_kind) == "ntpd_delete") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (((has_field("_opn_x_ntp_association") AND (to_string($message._opn_x_ntp_association) != "") AND (to_string($message._opn_x_ntp_association) != "-")) AND has_field("ntp_association")) AND ((has_field("_opn_x_interface") AND (to_string($message._opn_x_interface) != "") AND (to_string($message._opn_x_interface) != "-")) AND has_field("interface")) AND ((has_field("_opn_x_ntp_endpoint") AND (to_string($message._opn_x_ntp_endpoint) != "") AND (to_string($message._opn_x_ntp_endpoint) != "-")) AND has_field("ntp_endpoint")) AND ((has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-")) AND has_field("system_detail"))))))
+then
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "invalid_or_missing_fields");
+end

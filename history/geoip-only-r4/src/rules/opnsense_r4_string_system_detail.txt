@@ -1,0 +1,6 @@
+rule "opnsense_r4_string_system_detail"
+when
+  (has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-"))
+then
+  set_field("system_detail", to_string($message._opn_x_system_detail));
+end

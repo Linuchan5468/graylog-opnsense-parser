@@ -1,0 +1,9 @@
+rule "opnsense_r7_ntpd_delete"
+when
+  ((to_string($message._opn_kind) == "ntpd_delete") AND ((regex("^Deleting ([0-9]+) (\\S+), (.+), stats: (.+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^Deleting ([0-9]+) (\\S+), (.+), stats: (.+)$", value: to_string($message._opn_body), group_names: ["ntp_association", "interface", "ntp_endpoint", "system_detail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

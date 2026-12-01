@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_communityid"
+when
+  (has_field("_opn_x_communityid") AND (to_string($message._opn_x_communityid) != "") AND (to_string($message._opn_x_communityid) != "-"))
+then
+  set_field("communityid", to_string($message._opn_x_communityid));
+end

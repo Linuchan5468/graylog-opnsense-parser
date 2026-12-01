@@ -1,0 +1,9 @@
+rule "opnsense_r7_filter_ipv6"
+when
+  ((to_string($message._opn_kind) == "filter_csv") AND ((regex("^([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(6),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*)(?:,(.*))?$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),(6),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*),([^,]*)(?:,(.*))?$", value: to_string($message._opn_body), group_names: ["policyid", "subruleid", "anchor", "policyuuid", "interface", "reason", "action", "direction", "ipversion", "ipclass", "ipflow", "hoplimit", "ipproto", "proto", "packetlength", "srcip", "dstip", "filter_tail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

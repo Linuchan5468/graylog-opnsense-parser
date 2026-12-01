@@ -1,0 +1,7 @@
+rule "opnsense_r7_rfc5424"
+when
+  (true AND ((regex("^(?:<[0-9]{1,3}>)?1 (\\S+) (\\S+) (\\S+) \\S+ \\S+ (?:-|(?:\\[(?:[^\\]\\\\]|\\\\.)*\\])+) (.*)$", to_string($message._opn_raw))).matches == true))
+then
+  let r = regex(pattern: "^(?:<[0-9]{1,3}>)?1 (\\S+) (\\S+) (\\S+) \\S+ \\S+ (?:-|(?:\\[(?:[^\\]\\\\]|\\\\.)*\\])+) (.*)$", value: to_string($message._opn_raw), group_names: ["headertime", "devname", "program", "body"]);
+  set_fields(fields: r, prefix: "_opn_env_");
+end

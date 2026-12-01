@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_url"
+when
+  (has_field("_opn_x_url") AND (to_string($message._opn_x_url) != "") AND (to_string($message._opn_x_url) != "-"))
+then
+  set_field("url", to_string($message._opn_x_url));
+end

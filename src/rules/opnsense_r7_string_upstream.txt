@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_upstream"
+when
+  (has_field("_opn_x_upstream") AND (to_string($message._opn_x_upstream) != "") AND (to_string($message._opn_x_upstream) != "-"))
+then
+  set_field("upstream", to_string($message._opn_x_upstream));
+end

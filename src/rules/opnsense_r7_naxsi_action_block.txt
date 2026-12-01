@@ -1,0 +1,7 @@
+rule "opnsense_r7_naxsi_action_block"
+when
+  (has_field("_opn_nx_kind") AND (to_string($message._opn_nx_kind) == "FMT") AND (to_string($message.naxsi_config) == "block"))
+then
+  set_field("eventaction", "waf_block");
+  set_field("naxsi_decision", "blocked");
+end

@@ -1,0 +1,16 @@
+{
+  "target_graylog": "7.1.9",
+  "grammar_source": "Graylog 7.1.9 RuleLang.g4",
+  "rules_tested": 298,
+  "pipeline_tested": true,
+  "syntax_errors": [],
+  "java_regex_cases": 3475,
+  "java_regex_errors": [],
+  "joda_date_cases": 5057,
+  "joda_date_errors": [],
+  "server_runtime_tested": false,
+  "limitation": "Grammar plus real Java Pattern/Joda execution; not the Graylog function registry type checker, simulator or server installation.",
+  "validated_manifest_sha256": "9a31b38a6a10fab5ccca9bfe70a4f9ea6fc4c2fce501343b21a9562e8e472ec9",
+  "validated_pipelines_sha256": "7b5b5b918809576b89f0e5a2294646c4ded3de4d2f61f5d57cf248b8d06f2903",
+  "joda_time_version": "2.14.0"
+}

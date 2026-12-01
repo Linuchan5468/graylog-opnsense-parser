@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_dpinger_monitor"
+when
+  ((to_string($message._opn_program) == "dpinger") AND ((regex("^MONITOR: (\\S+) \\(Addr: ([0-9.]+) Alarm: (\\S+) -> (\\S+) RTT: ([0-9.]+) ms RTTd: ([0-9.]+) ms Loss: ([0-9.]+) %\\)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "dpinger_monitor");
+  set_field("opnsense_format", "dpinger_monitor");
+  set_field("app", "dpinger");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "gateway_alarm");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "gateway_alarm");
+end

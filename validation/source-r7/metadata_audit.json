@@ -1,0 +1,12 @@
+{
+  "public_fields": 170,
+  "metadata_fields": 170,
+  "undocumented_fields": [],
+  "no_new_content_field": true,
+  "no_clone_drop_or_route": true,
+  "new_function_sources": [
+    "Graylog 7.1.9 UrlDecode.java",
+    "Graylog 7.1.9 RegexReplace.java",
+    "Graylog 7.1.9 Split.java"
+  ]
+}

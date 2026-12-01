@@ -1,0 +1,6 @@
+rule "opnsense_r4_number_tcpseq"
+when
+  ((has_field("_opn_x_tcpseq") AND (to_string($message._opn_x_tcpseq) != "") AND (to_string($message._opn_x_tcpseq) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_tcpseq))).matches == true))
+then
+  set_field("tcpseq", to_long(to_string($message._opn_x_tcpseq)));
+end

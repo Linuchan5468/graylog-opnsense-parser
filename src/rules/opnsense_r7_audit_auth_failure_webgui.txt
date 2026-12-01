@@ -1,0 +1,15 @@
+rule "opnsense_r7_audit_auth_failure_webgui"
+when
+  ((to_string($message._opn_kind) == "audit_text") AND ((regex("^([^ ]+): Web GUI authentication error for '([^']+)' from (\\S+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^([^ ]+): Web GUI authentication error for '([^']+)' from (\\S+)$", value: to_string($message._opn_body), group_names: ["audit_uri", "adminuser", "clientip"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("audit_subtype", "auth_failure_webgui");
+  set_field("logtype", "user_auth");
+  set_field("eventaction", "authentication");
+  set_field("audit_detail", to_string($message._opn_body));
+  set_field("authresult", "failure");
+  set_field("authservice", "WebGui");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

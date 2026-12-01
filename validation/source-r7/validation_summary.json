@@ -1,0 +1,88 @@
+{
+  "parser_version": "1.6",
+  "revision": 7,
+  "real_naxsi": {
+    "failures": [],
+    "evaluation_errors": [],
+    "original_records_removed": 0,
+    "original_fields_preserved": true,
+    "content_not_copied": true,
+    "server_runtime_tested": false
+  },
+  "naxsi_synthetic": {
+    "targeted_cases": 19,
+    "missing_outer_client_case": 1,
+    "explicit_url_decode_cases": 3,
+    "synthetic_modes": [
+      "block",
+      "drop",
+      "learning",
+      "learning-drop",
+      "ignore",
+      "future"
+    ],
+    "multi_rule_index_tested": 23,
+    "raw_fields_and_order_and_reentry_preserved": true,
+    "cookie_target_index_tests_passed": true,
+    "structured_adapter_roundtrip_passed": true,
+    "content_not_copied": true,
+    "geoip_assignment_rules_identical_to_r6": 5,
+    "unknown_named_arguments": [],
+    "failures": []
+  },
+  "other_real_failure_samples": {
+    "evaluation_errors": [],
+    "raw_preserved": true,
+    "server_runtime_tested": false
+  },
+  "base_regression": {
+    "validation_kind": "local generated-rule-plan evaluation; NOT Graylog runtime",
+    "evaluation_errors": []
+  },
+  "base_synthetic": {
+    "cases": 44,
+    "failures": [],
+    "graylog_runtime_tested": false
+  },
+  "audit_consistency": {
+    "targeted_cases": 8,
+    "targeted_order_and_reentry_passed": true,
+    "geoip_assignment_rules_identical_to_r5": 5,
+    "unknown_named_arguments": []
+  },
+  "java": {
+    "target_graylog": "7.1.9",
+    "grammar_source": "Graylog 7.1.9 RuleLang.g4",
+    "rules_tested": 445,
+    "pipeline_tested": true,
+    "syntax_errors": [],
+    "java_regex_cases": 5991,
+    "java_regex_errors": [],
+    "joda_date_cases": 5141,
+    "joda_date_errors": [],
+    "server_runtime_tested": false,
+    "limitation": "Grammar plus real Java Pattern/Joda execution; not the Graylog function registry type checker, simulator or server installation.",
+    "validated_manifest_sha256": "c91c75fa2392c40c43930a41445bc4c3b5aa85f2651980a7797126b2faa0249a",
+    "validated_pipeline_sha256": "de88447335956158671f7e637d121c4b65e6dba4a6934fd8f0167a763f839818"
+  },
+  "new_functions_java": {
+    "cases": 181,
+    "errors": [],
+    "engine": "Java Pattern / URLDecoder / String split; direct source contract verification, not Graylog registry runtime"
+  },
+  "field_metadata_audit": {
+    "public_fields": 170,
+    "metadata_fields": 170,
+    "undocumented_fields": [],
+    "no_new_content_field": true,
+    "no_clone_drop_or_route": true,
+    "new_function_sources": [
+      "Graylog 7.1.9 UrlDecode.java",
+      "Graylog 7.1.9 RegexReplace.java",
+      "Graylog 7.1.9 Split.java"
+    ]
+  },
+  "server_import_typecheck_runtime_tested": false,
+  "actual_geoip_resolver_tested": false,
+  "report_adapter_scope": "CSV/structured r7 to canonical NAXSI JSONL, no dedup or new content output; not a complete monthly report generator"
+}

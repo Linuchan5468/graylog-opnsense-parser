@@ -1,0 +1,5 @@
+rule "opnsense_r4_web_client_source"
+when
+  (has_field("clientip") AND (has_field("_opn_x_clientip") AND (to_string($message._opn_x_clientip) != "") AND (to_string($message._opn_x_clientip) != "-")))
+then
+end

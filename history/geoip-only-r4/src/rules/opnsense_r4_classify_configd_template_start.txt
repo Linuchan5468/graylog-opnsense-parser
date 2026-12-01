@@ -1,0 +1,12 @@
+rule "opnsense_r4_classify_configd_template_start"
+when
+  ((to_string($message._opn_program) == "configd.py") AND ((regex("^generate template container (\\S+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "configd_template_start");
+  set_field("opnsense_format", "configd_template_start");
+  set_field("app", "configd.py");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "template_start");
+  set_field("opnsense_parse_status", "failed");
+end

@@ -1,0 +1,6 @@
+rule "opnsense_r7_string_request_id"
+when
+  (has_field("_opn_x_request_id") AND (to_string($message._opn_x_request_id) != "") AND (to_string($message._opn_x_request_id) != "-"))
+then
+  set_field("request_id", to_string($message._opn_x_request_id));
+end

@@ -1,0 +1,9 @@
+rule "opnsense_r7_dpinger_send"
+when
+  ((to_string($message._opn_kind) == "dpinger_send") AND ((regex("^(\\S+) ([0-9.]+): sendto error: ([0-9]+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(\\S+) ([0-9.]+): sendto error: ([0-9]+)$", value: to_string($message._opn_body), group_names: ["gateway_name", "gateway_address", "system_error_code"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

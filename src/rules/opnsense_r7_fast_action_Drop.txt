@@ -1,0 +1,6 @@
+rule "opnsense_r7_fast_action_Drop"
+when
+  ((to_string($message._opn_kind) == "fast_alert") AND (to_string($message.suricata_action_raw) == "Drop"))
+then
+  set_field("action", "blocked");
+end

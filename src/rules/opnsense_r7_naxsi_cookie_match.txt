@@ -1,0 +1,6 @@
+rule "opnsense_r7_naxsi_cookie_match"
+when
+  (has_field("_opn_nx_kind") AND (((to_string($message._opn_nx_kind) == "EXLOG") AND (lowercase(to_string($message.naxsi_zone)) == "headers") AND (lowercase(to_string($message.naxsi_variable)) == "cookie")) OR ((to_string($message._opn_nx_kind) == "FMT") AND ((regex("(?:^|&)zone([0-9]+)=(?i:HEADERS)(?=&|$)[\\s\\S]*?&var_name\\1=(?i:cookie)(?=&|$)|(?:^|&)var_name([0-9]+)=(?i:cookie)(?=&|$)[\\s\\S]*?&zone\\2=(?i:HEADERS)(?=&|$)", to_string($message._opn_nx_blob))).matches == true))))
+then
+  set_field("naxsi_cookie_match", true);
+end

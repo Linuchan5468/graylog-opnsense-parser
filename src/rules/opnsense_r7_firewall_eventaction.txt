@@ -1,0 +1,6 @@
+rule "opnsense_r7_firewall_eventaction"
+when
+  ((to_string($message._opn_kind) == "filter_csv") AND has_field("action"))
+then
+  set_field("eventaction", to_string($message.action));
+end

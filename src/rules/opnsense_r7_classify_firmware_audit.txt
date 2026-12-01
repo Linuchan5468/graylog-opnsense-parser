@@ -1,0 +1,14 @@
+rule "opnsense_r7_classify_firmware_audit"
+when
+  ((to_string($message._opn_program) == "audit") AND ((regex("^\\[Firmware\\] User (\\S+) executed (.+)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "firmware_audit");
+  set_field("opnsense_format", "firmware_audit");
+  set_field("app", "audit");
+  set_field("logtype", "admin_audit");
+  set_field("eventfamily", "audit");
+  set_field("eventsubtype", "firmware_audit");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "firmware_operation");
+  set_field("audit_subtype", "firmware_operation");
+end

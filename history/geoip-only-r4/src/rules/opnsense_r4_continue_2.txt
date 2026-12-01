@@ -1,0 +1,5 @@
+rule "opnsense_r4_continue_2"
+when
+  has_field("opnsense_parser_version")
+then
+end

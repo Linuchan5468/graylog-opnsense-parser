@@ -1,0 +1,9 @@
+rule "opnsense_r4_configd_action"
+when
+  ((to_string($message._opn_kind) == "configd_action") AND ((regex("^action (allowed|denied) (\\S+) for user (.+)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^action (allowed|denied) (\\S+) for user (.+)$", value: to_string($message._opn_body), group_names: ["action", "config_action", "adminuser"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end

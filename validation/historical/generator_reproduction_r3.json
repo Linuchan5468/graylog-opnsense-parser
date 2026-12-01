@@ -1,0 +1,8 @@
+{
+  "generator": "build_pipeline_r3.py",
+  "baseline": "baseline-r3.json",
+  "generated_rules": 298,
+  "exact_baseline_rule_equality": true,
+  "execution": "isolated workspace copy",
+  "graylog_runtime": false
+}

@@ -1,0 +1,13 @@
+rule "opnsense_r7_classify_wireguard_state"
+when
+  ((to_string($message._opn_program) == "wireguard") AND ((regex("^wireguard instance (.+) \\(([^()]+)\\) (started|can not reconfigure without stopping it first\\.)$", to_string($message._opn_body))).matches == true))
+then
+  set_field("_opn_kind", "wireguard_state");
+  set_field("opnsense_format", "wireguard_state");
+  set_field("app", "wireguard");
+  set_field("logtype", "system");
+  set_field("eventfamily", "system");
+  set_field("eventsubtype", "vpn_state");
+  set_field("opnsense_parse_status", "failed");
+  set_field("eventaction", "vpn_state");
+end

@@ -1,0 +1,7 @@
+rule "opnsense_r4_urlpath"
+when
+  (has_field("url") AND ((regex("^([^?]*)(?:\\?.*)?$", to_string($message.url))).matches == true))
+then
+  let r = regex(pattern: "^([^?]*)(?:\\?.*)?$", value: to_string($message.url), group_names: ["urlpath"]);
+  set_fields(fields: r, prefix: "_opn_url_");
+end

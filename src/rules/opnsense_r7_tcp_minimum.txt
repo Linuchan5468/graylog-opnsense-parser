@@ -1,0 +1,7 @@
+rule "opnsense_r7_tcp_minimum"
+when
+  (((to_string($message._opn_kind) == "filter_csv") AND (lowercase(to_string($message._opn_x_ipproto)) == "tcp")) AND ((regex("^([0-9]+),([0-9]+),(-?[0-9]+),([^,]*)(?:,(.*))?$", to_string($message._opn_x_filter_tail))).matches == true))
+then
+  let r = regex(pattern: "^([0-9]+),([0-9]+),(-?[0-9]+),([^,]*)(?:,(.*))?$", value: to_string($message._opn_x_filter_tail), group_names: ["srcport", "dstport", "datalength", "tcpflags", "tcp_raw_tail"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

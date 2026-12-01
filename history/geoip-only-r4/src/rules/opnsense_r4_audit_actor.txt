@@ -1,0 +1,7 @@
+rule "opnsense_r4_audit_actor"
+when
+  (has_field("_opn_x_audit_actor_raw") AND ((regex("^\\(?([^()@]+)\\)?(?:@(.+))?$", to_string($message._opn_x_audit_actor_raw))).matches == true))
+then
+  let r = regex(pattern: "^\\(?([^()@]+)\\)?(?:@(.+))?$", value: to_string($message._opn_x_audit_actor_raw), group_names: ["adminuser", "clientip"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+end

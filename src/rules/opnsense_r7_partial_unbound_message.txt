@@ -1,0 +1,7 @@
+rule "opnsense_r7_partial_unbound_message"
+when
+  ((to_string($message._opn_kind) == "unbound_message") AND has_field("_opn_recognized") AND (has_field("_opn_validation_failed") OR (NOT (((has_field("_opn_x_daemon_pid") AND (to_string($message._opn_x_daemon_pid) != "") AND (to_string($message._opn_x_daemon_pid) != "-")) AND has_field("daemon_pid")) AND ((has_field("_opn_x_daemon_thread") AND (to_string($message._opn_x_daemon_thread) != "") AND (to_string($message._opn_x_daemon_thread) != "-")) AND has_field("daemon_thread")) AND ((has_field("_opn_x_system_level") AND (to_string($message._opn_x_system_level) != "") AND (to_string($message._opn_x_system_level) != "-")) AND has_field("system_level")) AND ((has_field("_opn_x_system_detail") AND (to_string($message._opn_x_system_detail) != "") AND (to_string($message._opn_x_system_detail) != "-")) AND has_field("system_detail"))))))
+then
+  set_field("opnsense_parse_status", "partial");
+  set_field("opnsense_parse_error", "invalid_or_missing_fields");
+end

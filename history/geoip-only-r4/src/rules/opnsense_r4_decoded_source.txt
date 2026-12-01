@@ -1,0 +1,6 @@
+rule "opnsense_r4_decoded_source"
+when
+  ((NOT has_field("devname")) AND has_field("source"))
+then
+  set_field("devname", to_string($message.source));
+end

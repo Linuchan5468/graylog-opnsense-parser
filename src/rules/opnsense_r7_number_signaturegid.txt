@@ -1,0 +1,6 @@
+rule "opnsense_r7_number_signaturegid"
+when
+  ((has_field("_opn_x_signaturegid") AND (to_string($message._opn_x_signaturegid) != "") AND (to_string($message._opn_x_signaturegid) != "-")) AND ((regex("^[0-9]{1,18}$", to_string($message._opn_x_signaturegid))).matches == true))
+then
+  set_field("signaturegid", to_long(to_string($message._opn_x_signaturegid)));
+end

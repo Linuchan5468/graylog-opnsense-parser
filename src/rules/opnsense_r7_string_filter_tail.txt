@@ -1,0 +1,5 @@
+rule "opnsense_r7_string_filter_tail"
+when
+  (has_field("_opn_x_filter_tail") AND (to_string($message._opn_x_filter_tail) != "") AND (to_string($message._opn_x_filter_tail) != "-"))
+then
+end

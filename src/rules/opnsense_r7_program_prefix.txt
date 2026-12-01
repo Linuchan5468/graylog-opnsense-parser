@@ -1,0 +1,7 @@
+rule "opnsense_r7_program_prefix"
+when
+  (true AND ((regex("^(?:(?:\\S+ )?(\\S+) )?(filterlog|nginx|suricata|audit)(?:\\[[0-9]+\\])?: (.*)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(?:(?:\\S+ )?(\\S+) )?(filterlog|nginx|suricata|audit)(?:\\[[0-9]+\\])?: (.*)$", value: to_string($message._opn_body), group_names: ["devname", "program", "body"]);
+  set_fields(fields: r, prefix: "_opn_tag_");
+end

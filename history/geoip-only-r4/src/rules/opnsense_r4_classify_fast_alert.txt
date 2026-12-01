@@ -1,0 +1,11 @@
+rule "opnsense_r4_classify_fast_alert"
+when
+  ((regex("^\\[(?:(?:Drop|wDrop|Reject|wReject)\\] \\[)?[0-9]+:[0-9]+:[0-9]+\\]", to_string($message._opn_body))).matches == true)
+then
+  set_field("_opn_kind", "fast_alert");
+  set_field("opnsense_format", "fast_alert");
+  set_field("app", "suricata");
+  set_field("logtype", "ips");
+  set_field("eventfamily", "security");
+  set_field("opnsense_parse_status", "failed");
+end

@@ -1,0 +1,8 @@
+rule "opnsense_r4_eve_flow_kind"
+when
+  ((to_string($message._opn_kind) == "eve_json") AND (to_string($message.suricata_event_type) == "flow"))
+then
+  set_field("logtype", "network_flow");
+  set_field("eventfamily", "network");
+  set_field("eventaction", "flow");
+end

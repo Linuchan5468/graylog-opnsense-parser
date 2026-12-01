@@ -1,0 +1,10 @@
+rule "opnsense_r7_fast_alert"
+when
+  ((to_string($message._opn_kind) == "fast_alert") AND ((regex("^(?:\\[(Drop|wDrop|Reject|wReject)\\] )?\\[([0-9]+):([0-9]+):([0-9]+)\\] (.*?) \\[Classification: (.*?)\\] \\[Priority: ([0-9]+)\\] \\{([^}]+)\\} (.*?) -> (.*?)$", to_string($message._opn_body))).matches == true))
+then
+  let r = regex(pattern: "^(?:\\[(Drop|wDrop|Reject|wReject)\\] )?\\[([0-9]+):([0-9]+):([0-9]+)\\] (.*?) \\[Classification: (.*?)\\] \\[Priority: ([0-9]+)\\] \\{([^}]+)\\} (.*?) -> (.*?)$", value: to_string($message._opn_body), group_names: ["suricata_action_raw", "signaturegid", "signatureid", "signaturerev", "signature", "category", "ipsseverity", "ipproto", "fast_src", "fast_dst"]);
+  set_fields(fields: r, prefix: "_opn_x_");
+  set_field("eventaction", "alert");
+  set_field("_opn_recognized", true);
+  set_field("opnsense_parse_status", "partial");
+end
